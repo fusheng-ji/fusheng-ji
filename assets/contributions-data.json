@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "verified_on": "2026-11-23",
+  "verified_on": "2026-11-30",
   "data": {
     "username": "fusheng-ji",
     "introduction": "Selected engineering contributions span generative model execution, GPU kernels, and differentiable rendering. Each repository is an independent project.",
@@ -194,7 +194,7 @@
                     "number": 43152,
                     "url": "https://github.com/sgl-project/sglang/pull/43152",
                     "title": "[Feat] ovis-image: add native Ovis-Image support",
-                    "status": "draft",
+                    "status": "closed",
                     "draft": true
                   }
                 ]
@@ -254,7 +254,7 @@
                     "number": 43242,
                     "url": "https://github.com/sgl-project/sglang/pull/43242",
                     "title": "[Fix] diffusion: keep TP/Ulysses head shards on the unsharded torch SDPA kernel",
-                    "status": "open",
+                    "status": "merged",
                     "draft": false
                   }
                 ]
@@ -843,7 +843,7 @@
                     "number": 2975,
                     "url": "https://github.com/Dao-AILab/flash-attention/pull/2975",
                     "title": "[CuTe, Bwd, SM100] Fix dV epilogue for asymmetric head dimensions",
-                    "status": "open",
+                    "status": "closed",
                     "draft": false
                   }
                 ]

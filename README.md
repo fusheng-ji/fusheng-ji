@@ -82,17 +82,11 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   </details>
 
-- **[SGLang](https://github.com/sgl-project/sglang)** · Native diffusion serving and cache lifecycle
-
-  Merged request-cache resets and FLUX guidance fixes improve diffusion inference correctness; proposed Ovis-Image serving extends model integration and attention consistency.
+- **[SGLang](https://github.com/sgl-project/sglang)**
 
   <details>
 
   <summary>Technical details and selected PRs</summary>
-
-  - **Native Ovis-Image integration.** A native pipeline connects checkpoint mapping, text conditioning, CFG, TP/SP, offload, and image serving. The PR reports bitwise agreement with pinned Diffusers for tested single-GPU exact-tier runs on B200; parallel runs are checked against explicit BF16 noise controls. Unsupported features fail with explicit errors.
-
-    Ovis-Image model and serving [#43152](https://github.com/sgl-project/sglang/pull/43152 "[Feat] ovis-image: add native Ovis-Image support") (Draft)
 
   - **Request entry to expert state.** Resetting all DiT caches when a request starts covers experts that never execute denoising step zero, preventing stale TeaCache/Spectrum state across requests.
 
@@ -104,7 +98,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   - **Sharded SDPA consistency.** Eligible exact-tier torch-SDPA calls pad query rows so TP/Ulysses head shards select the unsharded attention kernel. B200 operator and two-GPU Ulysses tests report bitwise agreement; whole-model differences remain. The proposal retains the existing lossless-tier and unaffected backend behavior.
 
-    Exact-tier head shards [#43242](https://github.com/sgl-project/sglang/pull/43242 "[Fix] diffusion: keep TP/Ulysses head shards on the unsharded torch SDPA kernel") (Open)
+    Exact-tier head shards [#43242](https://github.com/sgl-project/sglang/pull/43242 "[Fix] diffusion: keep TP/Ulysses head shards on the unsharded torch SDPA kernel") (Merged)
 
   </details>
 
@@ -200,17 +194,11 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   </details>
 
-- **[FlashAttention](https://github.com/Dao-AILab/flash-attention)** · SM100 attention kernels and validation
-
-  Merged SM100 forward cache isolation prevents NaN contamination from unused V-cache entries; proposed work addresses backward correctness, scheduling, and reproducible validation.
+- **[FlashAttention](https://github.com/Dao-AILab/flash-attention)**
 
   <details>
 
   <summary>Technical details and selected PRs</summary>
-
-  - **dV memory transfers.** Deriving V tensor-memory transfers independently of Q/K fixes the SM100 dV epilogue when forward succeeds but backward silently uses the wrong transfer width.
-
-    Asymmetric-head dV [#2975](https://github.com/Dao-AILab/flash-attention/pull/2975 "[CuTe, Bwd, SM100] Fix dV epilogue for asymmetric head dimensions") (Open)
 
   - **Cache-safe forward.** Sequence-bounded nonpaged V loads zero-fill unused cache rows before P@V, preventing 0 × NaN contamination in dense and packed forward. The PR reports B200 correctness and memory-check coverage; valid V NaNs and paged-KV behavior retain their existing contracts.
 
@@ -276,7 +264,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   </details>
 
-<sub>Selected public contributions · PR status verified 2026-11-23.</sub>
+<sub>Selected public contributions · PR status verified 2026-11-30.</sub>
 
 <!-- OPEN-SOURCE:END -->
 
