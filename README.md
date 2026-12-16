@@ -12,7 +12,7 @@
 
 I'm an M.Sc. student in **Electrical Engineering and Information Technology** at the [Technical University of Munich](https://www.cit.tum.de/en/cit/home/) and a **Research Intern** at [Agile Robots SE](https://www.agile-robots.com/en/). I hold an M.Sc. in **Computer Science** from [Tongji University](https://see.tongji.edu.cn/index.htm) (2025).
 
-My research focuses on **video generation and 3D/4D reconstruction**, from camera-controlled video diffusion and avatar animation to sparse-view reconstruction. My open-source work in **AI infrastructure and CUDA/Triton GPU kernels** complements this research through distributed execution, numerical correctness, and memory-efficient implementation.
+My research focuses on **video generation and 3D/4D reconstruction**, from camera-controlled video diffusion and avatar animation to sparse-view reconstruction. My open-source work in **AI infrastructure and CUDA/Triton GPU kernels** complements this research through distributed execution, numerical correctness, and memory-efficient implementation. I serve as a **core maintainer of [RL-Kernel](https://github.com/RL-Align/RL-Kernel)** and lead multimodal model support, focusing on bitwise training–rollout consistency.
 
 > [!NOTE]
 > I'm interested in **Research Scientist or Algorithm Engineer roles** focused on **video generation and 3D/4D reconstruction**.
@@ -22,6 +22,11 @@ My research focuses on **video generation and 3D/4D reconstruction**, from camer
 ---
 
 ## Experiences
+
+- **[RL-Kernel](https://github.com/RL-Align/RL-Kernel) — Bitwise Training–Rollout Consistency for Multimodal Models**\
+  *Core Maintainer · Dec 2026–Present*
+
+  Led development of the MiniMax H3 CUDA stack for RL post-training, achieving bitwise rollout–recompute agreement and a zero log-probability gap across 100 LoRA FlowGRPO steps on NVIDIA Hopper and Blackwell GPUs.
 
 - **[Agile Robots SE](https://www.agile-robots.com/en/) — Cross-Embodiment Video Generation**  
   *Research Intern · Apr 2026–Present*
@@ -56,9 +61,107 @@ My research focuses on **video generation and 3D/4D reconstruction**, from camer
 
 Selected engineering contributions span generative model execution, GPU kernels, and differentiable rendering. Each repository is an independent project.
 
+### GPU Training &amp; Inference
+
+- **[RL-Kernel](https://github.com/RL-Align/RL-Kernel)** · Core Maintainer · Multimodal Training and Rollout
+
+  Multimodal model work centers on bitwise training–rollout consistency, with merged MiniMax H3 CUDA and LoRA work and ongoing image and streaming validation.
+
+  <details>
+
+  <summary>Technical details and selected PRs</summary>
+
+  - **MiniMax H3 video post-training.** The merged verl-omni recipe packages MiniMax H3 FlowGRPO LoRA on Hopper and Blackwell. Hopper QuACK GEMMs cut median 768p rollout latency from 48.85 to 25.00 s versus Triton on four H100s, with matching replay digests. A separate H100 rerun pins the unadapted token refiner to math SDPA on both sides and removes the observed mismatch.
+
+    Reproducible verl-omni recipe [#1090](https://github.com/RL-Align/RL-Kernel/pull/1090 "feat(h3): package the MiniMax-H3 x verl-omni recipe (image, setup, run, layouts)") (Merged) · Hopper CUDA GEMMs [#1064](https://github.com/RL-Align/RL-Kernel/pull/1064 "[WS2][CUDA][MiniMax-H3] cuda_perf_closeout: the grid&#x27;s base GEMMs on quack on Hopper too (768p rollout request 48.9 s -&gt; 25.0 s on H100, same bytes)") (Merged) · Token refiner parity [#1108](https://github.com/RL-Align/RL-Kernel/pull/1108 "[WS2][CUDA][MiniMax-H3] R/R binding: the provider token refiner on math SDPA without a refiner LoRA (H100 G6 refiner_lora=False: mismatch from step 3 -&gt; 0 on every step)") (Merged)
+
+  - **Distributed training with ring context parallelism.** A 50-block MiniMax-H3 forward/backward step on two four-H100 nodes matched the single-GPU reference for 350 sharded projection gradients. Unsharded parameters were frozen during validation.
+
+    MiniMax-H3 ring context parallelism [#701](https://github.com/RL-Align/RL-Kernel/pull/701 "[WS2][CUDA][MiniMax-H3] ws2 full model: ring context parallel, CP weight gradients and the 50-block H3 on TP x CP x SP, bitwise against the single-GPU run (RFC #420 follow-up 3/3)") (Merged)
+
+  - **MiniMax H3 image rollout and training.** Open changes report deterministic FA4 rollout and replay gates across Diffusers, SGLang, and vLLM-Omni on H100 and B200. A separate batched-actor proposal cuts a 512 × 512 LoRA FlowGRPO step from 91.5 to 45.5 s on four H100s versus the previous strict path for the tested 100-step recipe.
+
+    Deterministic FA4 across image runtimes [#1072](https://github.com/RL-Align/RL-Kernel/pull/1072 "[WS2][CUDA][MiniMax-H3-Image] final_e2e_h3_image_cuda: strict arms on FA4, row gate true on B200 and H100 (RFC #738, on #895)") (Open) · Batched actor passes [#1155](https://github.com/RL-Align/RL-Kernel/pull/1155 "[WS2][CUDA][MiniMax-H3-Image] forward_batch: a prompt&#x27;s samples share one TP grid pass; H100 R/R step 91.5 to 45.5 s (RFC #738, on #1030)") (Open)
+
+  - **Streaming video rollout and replay.** An open Vidu-S3 validation PR compares streaming rollout with gradient-enabled replay on the released 24-layer Avatar-Mini backbone. The reported tests show zero drift within each GPU family across 9,516 compared entries on H100 and B200.
+
+    Full-backbone streaming and replay gate [#1171](https://github.com/RL-Align/RL-Kernel/pull/1171 "[Vidu-S3] Full 24-layer Avatar-Mini streaming vs replay gate (RFC #1015 row 53)") (Open)
+
+  - **Shared training and rollout MoE.** The merged strict MoE layer gives vLLM rollout and Megatron training shared arithmetic. The Megatron binding reports matching H100 layer digests and successful Megatron and Miles router replay in its tested TP/EP/ETP=1 configuration.
+
+    Shared MoE layer and vLLM binding [#1079](https://github.com/RL-Align/RL-Kernel/pull/1079 "feat(moe): a strict MoE layer shared by rollout and training, its vLLM binding, and a row-invariant router (#872 task 25, 3/4)") (Merged) → Megatron binding and route replay [#1080](https://github.com/RL-Align/RL-Kernel/pull/1080 "feat(megatron): bind the strict MoE layer to Megatron-core MoELayer, with Megatron and Miles routing replay (#872 task 25, 4/4)") (Merged)
+
+  - **Distributed log-probability replay.** Merged expert parallelism for Kimi K3.1 fixes expert ownership and combine order. An open full-checkpoint validation PR reports that 2,848 selected-token log-probabilities match a streamed single-GPU reference bit-for-bit in the checked layouts on 16 and 32 B200s.
+
+    Kimi K3.1 expert parallelism [#984](https://github.com/RL-Align/RL-Kernel/pull/984 "[Kimi-K3.1] EP4/EP8/EP16/EP32 latent-MoE expert parallelism: fail-closed ownership, NCCL dispatch, slot-order combine &amp; R3 replay (RFC #924 item 32)") (Merged) · Full-checkpoint replay [#1041](https://github.com/RL-Align/RL-Kernel/pull/1041 "[Kimi-K3.1] Full-checkpoint strict logprob across the qualified TP/PP/CP/EP cells, with an exact checked-cell table (RFC #924 item 38)") (Open)
+
+  - **Qwen3-Next reproducibility.** Merged work qualifies fixed-order tensor-parallel and expert-parallel replay. A separate strict-path ablation reports matching rollout and replay log-probabilities across 20,604 evaluated GSM8K tokens on H100 and B200 in the strict baseline.
+
+    Tensor-parallel log-probability parity [#549](https://github.com/RL-Align/RL-Kernel/pull/549 "[WS1][CUDA][Qwen3-Next] TP distributed logprob parity: fixed reduction order, selected-token logprob exact across NCCL settings (RFC #428 stack 9/11)") (Merged) · Expert-parallel replay [#557](https://github.com/RL-Align/RL-Kernel/pull/557 "[WS1][CUDA][Qwen3-Next] EP4 distributed logprob parity: expert-parallel MoE, full-model L2 bitwise on TP4 x EP4 (RFC #428 stack 10/11)") (Merged) · Strict-path ablation [#1057](https://github.com/RL-Align/RL-Kernel/pull/1057 "[WS1][CUDA][Qwen3-Next] Strict-path ablation: which strict components the rollout/replay match needs, and what each costs (RFC #428 baseline B)") (Merged)
+
+  - **Memory-efficient logp backward.** A fused CUDA backward writes the returned gradient directly, with no extra temporary workspace; older builds retain a bounded chunked fallback. For BF16 logits with 32,768 rows and vocabulary 151,936 on one B200, the PR reports forward/backward peak memory falling from 46.37 to 9.27 GiB and median latency from 57.1 to 27.2 ms versus the previous VJP. The peak still includes the returned gradient.
+
+    Fused logp backward [#495](https://github.com/RL-Align/RL-Kernel/pull/495 "perf(logp): fused zero-workspace backward for the generic CUDA fused logp (#174)") (Merged)
+
+  - **Recursive deterministic autograd.** An independent deterministic LogP path composes reusable VJP/JVP primitives and torch.func rules while retaining the first-order fast path. Fresh single-B200 tests cover derivative orders 1–8 in four precisions, with additional FP64 reverse-mode checks through order 10; hardware skips remain separate from passes. External performance for the expanded contract is unmeasured, and the memory figures above apply only to the generic backward proposal.
+
+    Recursive LogP autograd [#547](https://github.com/RL-Align/RL-Kernel/pull/547 "feat(cuda): enable recursive deterministic LogP autograd on B200") (Merged)
+
+  </details>
+
+- **[FastVideo](https://github.com/hao-ai-lab/FastVideo)** · Hardware-aware video inference and training
+
+  Merged GPU kernel and memory improvements accelerate video inference and training. A native MAGI-2 Preview port adds proposed text- and image-conditioned audio-video generation.
+
+  <details>
+
+  <summary>Technical details and selected PRs</summary>
+
+  - **Native MAGI-2 Preview.** Open PRs cover 540p text-to-video with audio and image conditioning on the native preview DiT. A draft adds the 1080p refiner and Turbo VAE, with reported full-weight runs on B200 and H100.
+
+    540p text-to-video and audio [#2139](https://github.com/hao-ai-lab/FastVideo/pull/2139 "[new-model] Port MAGI-2 Preview: 540p text-to-video with audio (1/3)") (Open) · 540p image conditioning [#2140](https://github.com/hao-ai-lab/FastVideo/pull/2140 "[new-model] Port MAGI-2 Preview: 540p image-to-video with audio (3/3)") (Open) · 1080p refiner and Turbo VAE [#2142](https://github.com/hao-ai-lab/FastVideo/pull/2142 "[new-model] Port MAGI-2 Preview: 1080p text-to-video with refiner and Turbo VAE (2/3)") (Draft)
+
+  - **SM100 and GB10 inference.** A fused Triton kernel removes separate scatter and transpose passes. The PR reports 1.155× end-to-end speedup for Wan2.1-VSA-T2V-14B on one B200 with 50 steps, with bitwise-identical frames in the tested configurations. A proposed GB10/SM121 extension reuses the same fused layout for eligible BF16, tile-64, D128 inference. DGX Spark tests report exact paired outputs for the tested FastWan2.1 1.3B configurations, with memory-safety checks and full-model validation; the reported timing benefit varies by prompt.
+
+    Fused VSA layout [#1900](https://github.com/hao-ai-lab/FastVideo/pull/1900 "[perf] Fuse VSA64 tile layout for SM100 inference") (Merged) → GB10 fused-layout support [#1948](https://github.com/hao-ai-lab/FastVideo/pull/1948 "[perf] Enable VSA64 fused layout on DGX Spark GB10") (Open)
+
+  - **SM100 training attention.** Full-tile forward and 64 × 128 backward tiling reduce step latency by 10.9% in the reported fixed-batch Wan2.1 1.3B SP2 training case on two B200s, with bitwise-equal tested outputs and gradients.
+
+    Long-sequence Attn-QAT tiling [#1899](https://github.com/hao-ai-lab/FastVideo/pull/1899 "[perf] Default SM100 long-sequence Attn-QAT tiling") (Merged)
+
+  - **GB10 / SM121 QAT.** Padding-aware NVFP4 scales and SM121 split-path routing underpin forward-consistent dV. The proposed backward reconstructs forward quantization statistics; its training-gradient contract remains under evaluation.
+
+    Quantization and routing prerequisites ([#1933](https://github.com/hao-ai-lab/FastVideo/pull/1933 "[bugfix] NVFP4 fake-quant: mask padding lanes and guard zero-scale groups") (Open) + [#1934](https://github.com/hao-ai-lab/FastVideo/pull/1934 "[bugfix] Keep the split P@V path for Attn-QAT training on GB10 (SM121)") (Open)) → Forward-consistent dV [#1938](https://github.com/hao-ai-lab/FastVideo/pull/1938 "[kernel] GB10: forward-consistent dV for Attn-QAT training") (Draft)
+
+  - **Training memory reclamation.** Collecting layer–parameter reference cycles after negative-prompt encoding released 21.16 GiB of allocated memory on DGX Spark in a Wan2.1-T2V-1.3B training run.
+
+    Release the negative-prompt encoder [#2058](https://github.com/hao-ai-lab/FastVideo/pull/2058 "[perf] Free the negative-prompt text encoder right after encoding") (Merged)
+
+  </details>
+
+- **[FlashAttention](https://github.com/Dao-AILab/flash-attention)** · SM100 attention kernels and validation
+
+  A merged SM100 forward fix prevents NaN contamination from unused V-cache entries. Open work covers launch scheduling and reproducible validation.
+
+  <details>
+
+  <summary>Technical details and selected PRs</summary>
+
+  - **Cache-safe forward.** Sequence-bounded nonpaged V loads zero-fill unused cache rows before P@V, preventing 0 × NaN contamination in dense and packed forward. The PR reports B200 correctness and memory-check coverage; valid V NaNs and paged-KV behavior retain their existing contracts.
+
+    Unused V-cache isolation [#2983](https://github.com/Dao-AILab/flash-attention/pull/2983 "[CuTe, Fwd, SM100] Prevent NaN contamination from unused V cache entries") (Merged)
+
+  - **Scheduling and reproducible validation.** Adapts an existing CLC L2-swizzle implementation while preserving STATIC 2CTA compatibility. A separate dense/varlen benchmark records CUDA Graph timings, source revisions, compiler identity, and kernel hashes. The report credits upstream work for the observed register-spill gains.
+
+    CLC and STATIC scheduling [#2976](https://github.com/Dao-AILab/flash-attention/pull/2976 "[CuTe, SM100] Apply L2 swizzling to CLC scheduling and preserve STATIC 2CTA") (Open) · Dense/varlen validation tool [#2982](https://github.com/Dao-AILab/flash-attention/pull/2982 "[CuTe, Fwd, SM100] Add a dense/varlen validation benchmark") (Open)
+
+  </details>
+
 ### Generative Model Systems
 
-- **[xDiT](https://github.com/xdit-project/xDiT)**
+- **[xDiT](https://github.com/xdit-project/xDiT)** · Reliable distributed generation
+
+  Merged request isolation, padding and execution-ownership fixes strengthen distributed generation, with measured Wan layout gains.
 
   <details>
 
@@ -72,25 +175,35 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
     Shape compatibility [#813](https://github.com/xdit-project/xDiT/pull/813 "fix(cache): restart step caches when the token count changes") (Merged) → Request boundaries [#864](https://github.com/xdit-project/xDiT/pull/864 "fix(cache): restart the TeaCache step period on every request") (Merged)
 
-  - **Selected PRs.**
+  - **Sequence and prompt masking.** The merged padding fix propagates valid-token bounds through supported transformer wrappers and joint attention. A separate open change handles mixed-length prompts in Z-Image and Qwen-Image.
 
-    Mixed-length prompt masks [#856](https://github.com/xdit-project/xDiT/pull/856 "fix(sp): honour prompt padding masks for batched prompts of different lengths") (Open)
+    Valid-token attention boundaries [#851](https://github.com/xdit-project/xDiT/pull/851 "fix(sp): handle padding across the remaining transformer wrappers") (Merged) · Mixed-length prompt masks [#856](https://github.com/xdit-project/xDiT/pull/856 "fix(sp): honour prompt padding masks for batched prompts of different lengths") (Open)
 
   - **Cache layout and execution ownership.** Draft changes align PipeFusion warmup and patch-mode KV layouts, exclude Ideogram padding, and pad/unpad uneven HunyuanVideo shards. A separate runner fix assigns prompt splitting, output gathering, and parallel VAE ownership to one layer each, preventing double processing and missing outputs. These are independent execution contracts, with draft paths still under review.
 
     Patch-major KV cache [#899](https://github.com/xdit-project/xDiT/pull/899 "fix(cache): store the Ulysses PipeFusion KV cache patch-major") (Draft) · Ideogram attention bounds [#900](https://github.com/xdit-project/xDiT/pull/900 "fix(ideogram4): keep sequence-parallel padding out of attention") (Draft) · HunyuanVideo shard boundaries [#901](https://github.com/xdit-project/xDiT/pull/901 "fix(hunyuan-video): pad sequence-parallel shards when tokens do not divide evenly") (Draft) · Runner and wrapper ownership [#902](https://github.com/xdit-project/xDiT/pull/902 "fix(runner): let one layer own DP, output rank and parallel VAE for legacy pipelines") (Merged)
 
+  - **Wan patch-embedding layout.** Restoring contiguous patch embeddings reduced median inference latency by 6.3% with Ulysses and 7.0% with Ring on two B200s for the tested Wan2.1 1.3B workload, with bit-identical outputs.
+
+    Contiguous patch embeddings [#861](https://github.com/xdit-project/xDiT/pull/861 "perf(wan): keep the residual stream contiguous after patch embedding") (Merged)
+
   </details>
 
-- **[SGLang](https://github.com/sgl-project/sglang)**
+- **[SGLang](https://github.com/sgl-project/sglang)** · Native diffusion serving and cache lifecycle
+
+  Merged request-cache and sharded attention fixes improve diffusion execution. Native Ovis-Image serving and its parallel numerics remain under review.
 
   <details>
 
   <summary>Technical details and selected PRs</summary>
 
-  - **Request entry to expert state.** Resetting all DiT caches when a request starts covers experts that never execute denoising step zero, preventing stale TeaCache/Spectrum state across requests.
+  - **Native Ovis-Image serving.** The open series introduces the Ovis-Image 7B transformer, adds CLI and API serving, and uses FP32 projection reductions to keep tensor-parallel and Ulysses results within the tested single-GPU BF16 reference error.
 
-    Per-request DiT reset [#42437](https://github.com/sgl-project/sglang/pull/42437 "[diffusion] Reset DiT cache state at the start of each request") (Merged)
+    Native Ovis-Image transformer [#52099](https://github.com/sgl-project/sglang/pull/52099 "[Feat] ovis-image: native Ovis-Image DiT (1/3)") (Open) → Pipeline and serving [#52100](https://github.com/sgl-project/sglang/pull/52100 "[Feat] ovis-image: pipeline, serving, and cookbook (2/3)") (Open) → TP and Ulysses numerical parity [#52101](https://github.com/sgl-project/sglang/pull/52101 "[Feat] ovis-image: keep TP and Ulysses on the reference numerics (3/3)") (Open)
+
+  - **Request-local cache state.** Merged fixes reset DiT cache state at request boundaries, separate TeaCache guidance branches, and release MiniMax H3 AdaLN slots if request preparation fails.
+
+    Per-request DiT reset [#42437](https://github.com/sgl-project/sglang/pull/42437 "[diffusion] Reset DiT cache state at the start of each request") (Merged) · TeaCache guidance lifecycle [#42422](https://github.com/sgl-project/sglang/pull/42422 "[diffusion] Fix TeaCache CFG state lifecycle and skip boundaries") (Merged) · MiniMax H3 AdaLN rollback [#44806](https://github.com/sgl-project/sglang/pull/44806 "[Fix] minimax-h3: fix AdaLN cache slot leak on preparation failure") (Merged)
 
   - **FLUX true CFG.** Uses true\_cfg\_scale for the native FLUX branch-combination weight, preserving existing behavior when it is unset. Unit tests and real FLUX.1-dev comparisons on B200 verify the correction; numerical differences from Diffusers remain.
 
@@ -102,17 +215,29 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   </details>
 
-- **[vLLM-Omni](https://github.com/vllm-project/vllm-omni)** · Error propagation in diffusion serving
+- **[vLLM-Omni](https://github.com/vllm-project/vllm-omni)** · Diffusion serving and encoder correctness
 
-  Typed validation errors retain their original API status through the single-GPU diffusion executor.
+  Merged fixes preserve Wan encoder parity, separate guidance caches, and keep the diffusion engine reusable after request failures.
 
   <details>
 
   <summary>Technical details and selected PRs</summary>
 
+  - **Wan VAE encoder parity.** The fused encoder uses the same first-frame Conv2d as the unfused path. All 449 tests passed in the reported B200 run, including six channels-last posterior equality cases that failed on the baseline.
+
+    First-frame convolution parity [#9321](https://github.com/vllm-project/vllm-omni/pull/9321 "[Bugfix][Diffusion] Use the first-frame Conv2d in the fused Wan VAE encoder norm path") (Merged)
+
+  - **Guidance-aware TeaCache.** Shared CFG execution separates conditional and unconditional TeaCache state. The follow-up stamps each branch explicitly to avoid inferring branch identity from call parity during step execution.
+
+    Shared CFG cache contexts [#8475](https://github.com/vllm-project/vllm-omni/pull/8475 "[Bugfix][Diffusion] Keep TeaCache CFG branches separate in the shared CFG helper") (Merged) → Explicit cache branch stamps [#8483](https://github.com/vllm-project/vllm-omni/pull/8483 "[Bugfix][Diffusion] Stamp the CFG branch for TeaCache instead of inferring it from parity") (Merged)
+
   - **Typed worker errors.** Single-GPU execution retains client-error type and status instead of flattening exceptions into generic server failures, so API responses reflect the original validation error.
 
     Executor error metadata [#8474](https://github.com/vllm-project/vllm-omni/pull/8474 "[Bugfix] Keep client error status in the single-GPU diffusion executor") (Merged)
+
+  - **Offline request isolation.** A request-scoped error no longer shuts down the offline engine, and subsequent requests can reuse it.
+
+    Offline engine recovery [#8450](https://github.com/vllm-project/vllm-omni/pull/8450 "[Bugfix] Keep the offline Omni engine alive after a non-fatal request error") (Merged)
 
   </details>
 
@@ -138,78 +263,6 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   </details>
 
-### GPU Training &amp; Inference
-
-- **[FastVideo](https://github.com/hao-ai-lab/FastVideo)** · Hardware-aware video inference and training
-
-  Merged Triton layout fusion removes GPU passes; proposed GB10 inference and NVFP4 training extend hardware coverage.
-
-  <details>
-
-  <summary>Technical details and selected PRs</summary>
-
-  - **SM100 and GB10 inference.** A fused Triton kernel removes separate scatter and transpose passes. The PR reports 1.155× end-to-end speedup for Wan2.1-VSA-T2V-14B on one B200 with 50 steps, with bitwise-identical frames in the tested configurations. A proposed GB10/SM121 extension reuses the same fused layout for eligible BF16, tile-64, D128 inference. DGX Spark tests report exact paired outputs for the tested FastWan2.1 1.3B configurations, with memory-safety checks and full-model validation; the reported timing benefit varies by prompt.
-
-    Fused VSA layout [#1900](https://github.com/hao-ai-lab/FastVideo/pull/1900 "[perf] Fuse VSA64 tile layout for SM100 inference") (Merged) → GB10 fused-layout support [#1948](https://github.com/hao-ai-lab/FastVideo/pull/1948 "[perf] Enable VSA64 fused layout on DGX Spark GB10") (Open)
-
-  - **GB10 / SM121 QAT.** Padding-aware NVFP4 scales and SM121 split-path routing underpin forward-consistent dV. The proposed backward reconstructs forward quantization statistics; its training-gradient contract remains under evaluation.
-
-    Quantization and routing prerequisites ([#1933](https://github.com/hao-ai-lab/FastVideo/pull/1933 "[bugfix] NVFP4 fake-quant: mask padding lanes and guard zero-scale groups") (Open) + [#1934](https://github.com/hao-ai-lab/FastVideo/pull/1934 "[bugfix] Keep the split P@V path for Attn-QAT training on GB10 (SM121)") (Open)) → Forward-consistent dV [#1938](https://github.com/hao-ai-lab/FastVideo/pull/1938 "[kernel] GB10: forward-consistent dV for Attn-QAT training") (Draft)
-
-  - **Training memory reclamation.** Collecting layer–parameter reference cycles after negative-prompt encoding released 21.16 GiB of allocated memory on DGX Spark in a Wan2.1-T2V-1.3B training run.
-
-    Release the negative-prompt encoder [#2058](https://github.com/hao-ai-lab/FastVideo/pull/2058 "[perf] Free the negative-prompt text encoder right after encoding") (Merged)
-
-  </details>
-
-- **[RL-Kernel](https://github.com/RL-Align/RL-Kernel)**
-
-  <details>
-
-  <summary>Technical details and selected PRs</summary>
-
-  - **Selected PRs.**
-
-    AdaLN projection [#485](https://github.com/RL-Align/RL-Kernel/pull/485 "[WS1][CUDA][MiniMax-H3] adaln_projection_3mod: three-modality AdaLN projection (RFC #420 stack 3/10)") (Merged) · Fused norm and modulation [#487](https://github.com/RL-Align/RL-Kernel/pull/487 "[WS1][CUDA][MiniMax-H3] h3_rmsnorm: RMSNorm with fused AdaLN modulation (RFC #420 stack 5/10)") (Merged) · Sequence-parallel reductions [#494](https://github.com/RL-Align/RL-Kernel/pull/494 "[WS2][CUDA][MiniMax-H3] sp_norm_adaln: sequence-parallel norm/AdaLN/gated residual, byte-equal to WS1 (RFC #420 stack 9/10)") (Merged) · Full-model drift controls [#571](https://github.com/RL-Align/RL-Kernel/pull/571 "[WS1][CUDA][MiniMax-H3] ws1_full_h3_transformer and ws1_dual_trajectory: 33B forward/backward and rollout-vs-train control (RFC #420 stack 5/7)") (Merged) · Checkpoint mapping and rollout adapter [#575](https://github.com/RL-Align/RL-Kernel/pull/575 "[WS1][CUDA][MiniMax-H3] checkpoint mapper and the vLLM-Omni rollout adapter (RFC #420 stack 7/7)") (Merged)
-
-  - **Qwen3-Next normalization.** The stack restores CUDA dispatch, specifies zero-centred normalization, adds gated forward/backward kernels, then defines GDN decode-state goldens. The final stage supplies PyTorch recurrent and convolution state references. Reference and provider checks expose casting and state differences before model integration.
-
-    CUDA dispatch [#466](https://github.com/RL-Align/RL-Kernel/pull/466 "[WS1][CUDA][Qwen3-Next] Restore CUDA dispatch for rms_norm (RFC #428 stack 1/4)") (Merged) → Zero-centred RMSNorm [#467](https://github.com/RL-Align/RL-Kernel/pull/467 "[WS1][CUDA][Qwen3-Next] C1: zero-centred RMSNorm references and CUDA kernel (RFC #428 stack 2/4)") (Merged) → Gated RMSNorm [#468](https://github.com/RL-Align/RL-Kernel/pull/468 "[WS1][CUDA][Qwen3-Next] Gated RMSNorm CUDA kernel for the GDN block (RFC #428 stack 3/4)") (Merged) → Decode-state contracts [#469](https://github.com/RL-Align/RL-Kernel/pull/469 "[WS1][CUDA][Qwen3-Next] C6: GDN decode-step goldens and recurrent/conv state contract (RFC #428 stack 4/4)") (Merged)
-
-  - **Qwen3-Next integration and reproducibility.** The merged stack connects MoE routing, TP4 model execution, rollout/recompute checks and fixed-order distributed logprobs. Recorded B200 reruns verify 97/97 batch-invariance cells and invariant digests at 17 TP4 points across 13 NCCL settings. Selected-token logprobs and LSE match TP1 on the same logits; entropy remains TP-degree dependent. An EP4 follow-up verifies 16/16 rollout/recompute cases and 97/97 batch-invariance cells. EP4 retains its own numerical profile, and its training and checkpoint-export paths remain disabled.
-
-    MoE route/combine [#503](https://github.com/RL-Align/RL-Kernel/pull/503 "[WS1][CUDA][Qwen3-Next] MoE route/combine contract with a batch-invariant grouped expert GEMM (RFC #428 stack 5/11)") (Merged) → TP4 model mixers [#507](https://github.com/RL-Align/RL-Kernel/pull/507 "[WS1][CUDA][Qwen3-Next] TP4 GDN, convolution and D=256 attention mixers on real weights (RFC #428 stack 6/11)") (Merged) → Rollout/recompute chain [#543](https://github.com/RL-Align/RL-Kernel/pull/543 "[WS1][CUDA][Qwen3-Next] Full-model chain: vLLM rollout vs VIME recompute, raw-bit through two updates and a reload (RFC #428 stack 7/11)") (Merged) → Batch-invariance validation [#544](https://github.com/RL-Align/RL-Kernel/pull/544 "[WS1][CUDA][Qwen3-Next] Batch-invariance matrix for the full model, 97/97 cells bitwise (RFC #428 stack 8/11)") (Merged) → Distributed logprob parity [#549](https://github.com/RL-Align/RL-Kernel/pull/549 "[WS1][CUDA][Qwen3-Next] TP distributed logprob parity: fixed reduction order, selected-token logprob exact across NCCL settings (RFC #428 stack 9/11)") (Merged) → Expert-parallel rollout/replay [#557](https://github.com/RL-Align/RL-Kernel/pull/557 "[WS1][CUDA][Qwen3-Next] EP4 distributed logprob parity: expert-parallel MoE, full-model L2 bitwise on TP4 x EP4 (RFC #428 stack 10/11)") (Merged)
-
-  - **Memory-efficient logp backward.** A fused CUDA backward writes the returned gradient directly, with no extra temporary workspace; older builds retain a bounded chunked fallback. For BF16 logits with 32,768 rows and vocabulary 151,936 on one B200, the PR reports forward/backward peak memory falling from 46.37 to 9.27 GiB and median latency from 57.1 to 27.2 ms versus the previous VJP. The peak still includes the returned gradient.
-
-    Fused logp backward [#495](https://github.com/RL-Align/RL-Kernel/pull/495 "perf(logp): fused zero-workspace backward for the generic CUDA fused logp (#174)") (Merged)
-
-  - **Recursive deterministic autograd.** An independent deterministic LogP path composes reusable VJP/JVP primitives and torch.func rules while retaining the first-order fast path. Fresh single-B200 tests cover derivative orders 1–8 in four precisions, with additional FP64 reverse-mode checks through order 10; hardware skips remain separate from passes. External performance for the expanded contract is unmeasured, and the memory figures above apply only to the generic backward proposal.
-
-    Recursive LogP autograd [#547](https://github.com/RL-Align/RL-Kernel/pull/547 "feat(cuda): enable recursive deterministic LogP autograd on B200") (Merged)
-
-  - **Distributed training with ring context parallelism.** A 50-block MiniMax-H3 forward/backward step on two four-H100 nodes matched the single-GPU reference for 350 sharded projection gradients. Unsharded parameters were frozen during validation.
-
-    MiniMax-H3 ring context parallelism [#701](https://github.com/RL-Align/RL-Kernel/pull/701 "[WS2][CUDA][MiniMax-H3] ws2 full model: ring context parallel, CP weight gradients and the 50-block H3 on TP x CP x SP, bitwise against the single-GPU run (RFC #420 follow-up 3/3)") (Merged)
-
-  </details>
-
-- **[FlashAttention](https://github.com/Dao-AILab/flash-attention)**
-
-  <details>
-
-  <summary>Technical details and selected PRs</summary>
-
-  - **Cache-safe forward.** Sequence-bounded nonpaged V loads zero-fill unused cache rows before P@V, preventing 0 × NaN contamination in dense and packed forward. The PR reports B200 correctness and memory-check coverage; valid V NaNs and paged-KV behavior retain their existing contracts.
-
-    Unused V-cache isolation [#2983](https://github.com/Dao-AILab/flash-attention/pull/2983 "[CuTe, Fwd, SM100] Prevent NaN contamination from unused V cache entries") (Merged)
-
-  - **Scheduling and reproducible validation.** Adapts an existing CLC L2-swizzle implementation while preserving STATIC 2CTA compatibility. A separate dense/varlen benchmark records CUDA Graph timings, source revisions, compiler identity, and kernel hashes. The report credits upstream work for the observed register-spill gains.
-
-    CLC and STATIC scheduling [#2976](https://github.com/Dao-AILab/flash-attention/pull/2976 "[CuTe, SM100] Apply L2 swizzling to CLC scheduling and preserve STATIC 2CTA") (Open) · Dense/varlen validation tool [#2982](https://github.com/Dao-AILab/flash-attention/pull/2982 "[CuTe, Fwd, SM100] Add a dense/varlen validation benchmark") (Open)
-
-  </details>
-
 ### 3D Geometry &amp; Differentiable Rendering
 
 - **[gsplat](https://github.com/nerfstudio-project/gsplat)** · Robust differentiable rendering
@@ -220,9 +273,9 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   <summary>Technical details and selected PRs</summary>
 
-  - **Rendering contracts.** Empty scenes retain background outputs and gradient shapes; depth-mode backward handles strided gradients and median-depth channels; degenerate masked selections return a differentiable zero without leaking excluded NaN/Inf values. Targeted regressions cover packed/unpacked rendering, geometry gradients, and zero-loss backward.
+  - **Rendering contracts.** Empty scenes retain background outputs and gradient shapes; depth-mode backward handles strided gradients and median-depth channels; degenerate masked selections return a differentiable zero without leaking excluded NaN/Inf values. Targeted regressions cover packed/unpacked rendering, geometry gradients, and zero-loss backward. A separate 2DGS proposal normalizes packed and non-packed direct-color layouts while preserving gradient flow.
 
-    Empty-scene inputs [#1079](https://github.com/nerfstudio-project/gsplat/pull/1079 "[fix] Handle empty scenes in 3DGS and 2DGS rasterization") (Open) · Depth gradients [#1068](https://github.com/nerfstudio-project/gsplat/pull/1068 "[fix] 2DGS: backward in RGB+D / RGB+ED modes and render_median in RGB mode") (Open) · Masked losses [#1082](https://github.com/nerfstudio-project/gsplat/pull/1082 "[fix] Keep degenerate masked losses finite") (Open)
+    Empty-scene inputs [#1079](https://github.com/nerfstudio-project/gsplat/pull/1079 "[fix] Handle empty scenes in 3DGS and 2DGS rasterization") (Open) · Depth gradients [#1068](https://github.com/nerfstudio-project/gsplat/pull/1068 "[fix] 2DGS: backward in RGB+D / RGB+ED modes and render_median in RGB mode") (Open) · Masked losses [#1082](https://github.com/nerfstudio-project/gsplat/pull/1082 "[fix] Keep degenerate masked losses finite") (Open) · Direct-color layout normalization [#1080](https://github.com/nerfstudio-project/gsplat/pull/1080 "[fix] Normalize 2DGS direct color layouts") (Open)
 
   - **Clamped-alpha geometry gradients.** The 3DGUT backward proposal gates only the alpha-dependent path at the clamp, preserving hit-distance and normal terms for geometry gradients. PyTorch-reference comparisons and a synthetic depth-only optimization check support the correction; remaining scale growth follows the reference and reflects the underconstrained loss.
 
@@ -230,7 +283,9 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   </details>
 
-- **[PyTorch3D](https://github.com/facebookresearch/pytorch3d)**
+- **[PyTorch3D](https://github.com/facebookresearch/pytorch3d)** · Camera-space visibility
+
+  An open view-sampling fix rejects points behind the camera before their projections can contribute sampled features.
 
   <details>
 
@@ -244,13 +299,13 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 - **[NVIDIA Warp](https://github.com/NVIDIA/warp)** · Numerical stability and sparse GPU products
 
-  Draft FP16 SVD and proposed zero-adjoint fixes address forward and backward NaNs; proposed sparse extensions add mixed-precision arithmetic and optional CUDA row packing.
+  Open proposals improve SVD numerical behavior and mixed-precision sparse products, and correct CPU OpenGL buffer device handling.
 
   <details>
 
   <summary>Technical details and selected PRs</summary>
 
-  - **SVD3 forward precision.** Input scaling and FP32 decomposition produce half-precision factors while preserving public signatures and existing adjoints. Reported CPU/B200 tests cover zero, rank-deficient, repeated-singular-value, and scaled inputs. The forward-only contribution remains draft pending maintainer guidance.
+  - **SVD3 forward precision.** Input scaling and FP32 decomposition produce half-precision factors while preserving public signatures and existing adjoints. Reported CPU and B200 checks cover zero, rank-deficient, repeated-singular-value, and scaled inputs. The proposal covers the forward path.
 
     FP16 SVD3 forward [#2063](https://github.com/NVIDIA/warp/pull/2063 "Fix half-precision SVD3 NaNs (GH-2055)") (Open)
 
@@ -262,9 +317,13 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
     Mixed-precision sparse arithmetic [#2072](https://github.com/NVIDIA/warp/pull/2072 "Support mixed-precision BSR products (GH-2069)") (Open) → Optional CUDA row packing [#2073](https://github.com/NVIDIA/warp/pull/2073 "Add optional row-packed CUDA BSR products (GH-2069)") (Open)
 
+  - **CPU OpenGL buffer handling.** The proposed renderer fix keeps CPU OpenGL buffer mappings on a CPU-safe path, with coverage for renderer and buffer behavior.
+
+    CPU OpenGL buffer mappings [#2121](https://github.com/NVIDIA/warp/pull/2121 "Fix CPU OpenGL buffer mappings (GH-2120)") (Open)
+
   </details>
 
-<sub>Selected public contributions · PR status verified 2026-11-30.</sub>
+<sub>Selected public contributions · PR status verified 2026-12-16.</sub>
 
 <!-- OPEN-SOURCE:END -->
 

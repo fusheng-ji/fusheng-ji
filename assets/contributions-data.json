@@ -1,16 +1,297 @@
 {
   "schema_version": 2,
-  "verified_on": "2026-11-30",
+  "verified_on": "2026-12-16",
   "data": {
     "username": "fusheng-ji",
     "introduction": "Selected engineering contributions span generative model execution, GPU kernels, and differentiable rendering. Each repository is an independent project.",
     "projects": [
       {
+        "repository": "RL-Align/RL-Kernel",
+        "name": "RL-Kernel",
+        "title": "Core Maintainer · Multimodal Training and Rollout",
+        "area": "GPU Training & Inference",
+        "summary": "Multimodal model work centers on bitwise training–rollout consistency, with merged MiniMax H3 CUDA and LoRA work and ongoing image and streaming validation.",
+        "expanded": false,
+        "chains": [
+          {
+            "title": "MiniMax H3 video post-training",
+            "kind": "independent",
+            "analysis": "The merged verl-omni recipe packages MiniMax H3 FlowGRPO LoRA on Hopper and Blackwell. Hopper QuACK GEMMs cut median 768p rollout latency from 48.85 to 25.00 s versus Triton on four H100s, with matching replay digests. A separate H100 rerun pins the unadapted token refiner to math SDPA on both sides and removes the observed mismatch.",
+            "steps": [
+              {
+                "label": "Reproducible verl-omni recipe",
+                "prs": [
+                  {
+                    "repo": "RL-Align/RL-Kernel",
+                    "number": 1090,
+                    "url": "https://github.com/RL-Align/RL-Kernel/pull/1090",
+                    "title": "feat(h3): package the MiniMax-H3 x verl-omni recipe (image, setup, run, layouts)",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              },
+              {
+                "label": "Hopper CUDA GEMMs",
+                "prs": [
+                  {
+                    "repo": "RL-Align/RL-Kernel",
+                    "number": 1064,
+                    "url": "https://github.com/RL-Align/RL-Kernel/pull/1064",
+                    "title": "[WS2][CUDA][MiniMax-H3] cuda_perf_closeout: the grid's base GEMMs on quack on Hopper too (768p rollout request 48.9 s -> 25.0 s on H100, same bytes)",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              },
+              {
+                "label": "Token refiner parity",
+                "prs": [
+                  {
+                    "repo": "RL-Align/RL-Kernel",
+                    "number": 1108,
+                    "url": "https://github.com/RL-Align/RL-Kernel/pull/1108",
+                    "title": "[WS2][CUDA][MiniMax-H3] R/R binding: the provider token refiner on math SDPA without a refiner LoRA (H100 G6 refiner_lora=False: mismatch from step 3 -> 0 on every step)",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Distributed training with ring context parallelism",
+            "kind": "independent",
+            "analysis": "A 50-block MiniMax-H3 forward/backward step on two four-H100 nodes matched the single-GPU reference for 350 sharded projection gradients. Unsharded parameters were frozen during validation.",
+            "steps": [
+              {
+                "label": "MiniMax-H3 ring context parallelism",
+                "prs": [
+                  {
+                    "repo": "RL-Align/RL-Kernel",
+                    "number": 701,
+                    "url": "https://github.com/RL-Align/RL-Kernel/pull/701",
+                    "title": "[WS2][CUDA][MiniMax-H3] ws2 full model: ring context parallel, CP weight gradients and the 50-block H3 on TP x CP x SP, bitwise against the single-GPU run (RFC #420 follow-up 3/3)",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "MiniMax H3 image rollout and training",
+            "kind": "independent",
+            "analysis": "Open changes report deterministic FA4 rollout and replay gates across Diffusers, SGLang, and vLLM-Omni on H100 and B200. A separate batched-actor proposal cuts a 512 × 512 LoRA FlowGRPO step from 91.5 to 45.5 s on four H100s versus the previous strict path for the tested 100-step recipe.",
+            "steps": [
+              {
+                "label": "Deterministic FA4 across image runtimes",
+                "prs": [
+                  {
+                    "repo": "RL-Align/RL-Kernel",
+                    "number": 1072,
+                    "url": "https://github.com/RL-Align/RL-Kernel/pull/1072",
+                    "title": "[WS2][CUDA][MiniMax-H3-Image] final_e2e_h3_image_cuda: strict arms on FA4, row gate true on B200 and H100 (RFC #738, on #895)",
+                    "status": "open",
+                    "draft": false
+                  }
+                ]
+              },
+              {
+                "label": "Batched actor passes",
+                "prs": [
+                  {
+                    "repo": "RL-Align/RL-Kernel",
+                    "number": 1155,
+                    "url": "https://github.com/RL-Align/RL-Kernel/pull/1155",
+                    "title": "[WS2][CUDA][MiniMax-H3-Image] forward_batch: a prompt's samples share one TP grid pass; H100 R/R step 91.5 to 45.5 s (RFC #738, on #1030)",
+                    "status": "open",
+                    "draft": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Streaming video rollout and replay",
+            "kind": "independent",
+            "analysis": "An open Vidu-S3 validation PR compares streaming rollout with gradient-enabled replay on the released 24-layer Avatar-Mini backbone. The reported tests show zero drift within each GPU family across 9,516 compared entries on H100 and B200.",
+            "steps": [
+              {
+                "label": "Full-backbone streaming and replay gate",
+                "prs": [
+                  {
+                    "repo": "RL-Align/RL-Kernel",
+                    "number": 1171,
+                    "url": "https://github.com/RL-Align/RL-Kernel/pull/1171",
+                    "title": "[Vidu-S3] Full 24-layer Avatar-Mini streaming vs replay gate (RFC #1015 row 53)",
+                    "status": "open",
+                    "draft": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Shared training and rollout MoE",
+            "kind": "dependency",
+            "analysis": "The merged strict MoE layer gives vLLM rollout and Megatron training shared arithmetic. The Megatron binding reports matching H100 layer digests and successful Megatron and Miles router replay in its tested TP/EP/ETP=1 configuration.",
+            "steps": [
+              {
+                "label": "Shared MoE layer and vLLM binding",
+                "prs": [
+                  {
+                    "repo": "RL-Align/RL-Kernel",
+                    "number": 1079,
+                    "url": "https://github.com/RL-Align/RL-Kernel/pull/1079",
+                    "title": "feat(moe): a strict MoE layer shared by rollout and training, its vLLM binding, and a row-invariant router (#872 task 25, 3/4)",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              },
+              {
+                "label": "Megatron binding and route replay",
+                "prs": [
+                  {
+                    "repo": "RL-Align/RL-Kernel",
+                    "number": 1080,
+                    "url": "https://github.com/RL-Align/RL-Kernel/pull/1080",
+                    "title": "feat(megatron): bind the strict MoE layer to Megatron-core MoELayer, with Megatron and Miles routing replay (#872 task 25, 4/4)",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Distributed log-probability replay",
+            "kind": "stages",
+            "analysis": "Merged expert parallelism for Kimi K3.1 fixes expert ownership and combine order. An open full-checkpoint validation PR reports that 2,848 selected-token log-probabilities match a streamed single-GPU reference bit-for-bit in the checked layouts on 16 and 32 B200s.",
+            "steps": [
+              {
+                "label": "Kimi K3.1 expert parallelism",
+                "prs": [
+                  {
+                    "repo": "RL-Align/RL-Kernel",
+                    "number": 984,
+                    "url": "https://github.com/RL-Align/RL-Kernel/pull/984",
+                    "title": "[Kimi-K3.1] EP4/EP8/EP16/EP32 latent-MoE expert parallelism: fail-closed ownership, NCCL dispatch, slot-order combine & R3 replay (RFC #924 item 32)",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              },
+              {
+                "label": "Full-checkpoint replay",
+                "prs": [
+                  {
+                    "repo": "RL-Align/RL-Kernel",
+                    "number": 1041,
+                    "url": "https://github.com/RL-Align/RL-Kernel/pull/1041",
+                    "title": "[Kimi-K3.1] Full-checkpoint strict logprob across the qualified TP/PP/CP/EP cells, with an exact checked-cell table (RFC #924 item 38)",
+                    "status": "open",
+                    "draft": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Qwen3-Next reproducibility",
+            "kind": "independent",
+            "analysis": "Merged work qualifies fixed-order tensor-parallel and expert-parallel replay. A separate strict-path ablation reports matching rollout and replay log-probabilities across 20,604 evaluated GSM8K tokens on H100 and B200 in the strict baseline.",
+            "steps": [
+              {
+                "label": "Tensor-parallel log-probability parity",
+                "prs": [
+                  {
+                    "repo": "RL-Align/RL-Kernel",
+                    "number": 549,
+                    "url": "https://github.com/RL-Align/RL-Kernel/pull/549",
+                    "title": "[WS1][CUDA][Qwen3-Next] TP distributed logprob parity: fixed reduction order, selected-token logprob exact across NCCL settings (RFC #428 stack 9/11)",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              },
+              {
+                "label": "Expert-parallel replay",
+                "prs": [
+                  {
+                    "repo": "RL-Align/RL-Kernel",
+                    "number": 557,
+                    "url": "https://github.com/RL-Align/RL-Kernel/pull/557",
+                    "title": "[WS1][CUDA][Qwen3-Next] EP4 distributed logprob parity: expert-parallel MoE, full-model L2 bitwise on TP4 x EP4 (RFC #428 stack 10/11)",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              },
+              {
+                "label": "Strict-path ablation",
+                "prs": [
+                  {
+                    "repo": "RL-Align/RL-Kernel",
+                    "number": 1057,
+                    "url": "https://github.com/RL-Align/RL-Kernel/pull/1057",
+                    "title": "[WS1][CUDA][Qwen3-Next] Strict-path ablation: which strict components the rollout/replay match needs, and what each costs (RFC #428 baseline B)",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Memory-efficient logp backward",
+            "kind": "independent",
+            "analysis": "A fused CUDA backward writes the returned gradient directly, with no extra temporary workspace; older builds retain a bounded chunked fallback. For BF16 logits with 32,768 rows and vocabulary 151,936 on one B200, the PR reports forward/backward peak memory falling from 46.37 to 9.27 GiB and median latency from 57.1 to 27.2 ms versus the previous VJP. The peak still includes the returned gradient.",
+            "steps": [
+              {
+                "label": "Fused logp backward",
+                "prs": [
+                  {
+                    "repo": "RL-Align/RL-Kernel",
+                    "number": 495,
+                    "url": "https://github.com/RL-Align/RL-Kernel/pull/495",
+                    "title": "perf(logp): fused zero-workspace backward for the generic CUDA fused logp (#174)",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Recursive deterministic autograd",
+            "kind": "independent",
+            "analysis": "An independent deterministic LogP path composes reusable VJP/JVP primitives and torch.func rules while retaining the first-order fast path. Fresh single-B200 tests cover derivative orders 1–8 in four precisions, with additional FP64 reverse-mode checks through order 10; hardware skips remain separate from passes. External performance for the expanded contract is unmeasured, and the memory figures above apply only to the generic backward proposal.",
+            "steps": [
+              {
+                "label": "Recursive LogP autograd",
+                "prs": [
+                  {
+                    "repo": "RL-Align/RL-Kernel",
+                    "number": 547,
+                    "url": "https://github.com/RL-Align/RL-Kernel/pull/547",
+                    "title": "feat(cuda): enable recursive deterministic LogP autograd on B200",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
         "repository": "xdit-project/xDiT",
         "name": "xDiT",
         "title": "Reliable distributed generation",
         "area": "Generative Model Systems",
-        "summary": "Merged request isolation and cache fixes strengthen distributed generation; further execution fixes remain proposed.",
+        "summary": "Merged request isolation, padding and execution-ownership fixes strengthen distributed generation, with measured Wan layout gains.",
         "expanded": false,
         "chains": [
           {
@@ -81,18 +362,18 @@
           },
           {
             "title": "Sequence and prompt masking",
-            "kind": "dependency",
-            "analysis": "Valid-token bounds first exclude sequence-parallel padding from attention keys; prompt-specific masks then preserve shorter samples in mixed-length Z-Image and Qwen-Image batches. Current validation uses tiny-model parity; historical pretrained comparisons provide additional output evidence, with ring-attention limitations explicit.",
+            "kind": "independent",
+            "analysis": "The merged padding fix propagates valid-token bounds through supported transformer wrappers and joint attention. A separate open change handles mixed-length prompts in Z-Image and Qwen-Image.",
             "steps": [
               {
-                "label": "Valid-key boundaries",
+                "label": "Valid-token attention boundaries",
                 "prs": [
                   {
                     "repo": "xdit-project/xDiT",
-                    "number": 837,
-                    "url": "https://github.com/xdit-project/xDiT/pull/837",
-                    "title": "fix(sp): keep sequence-parallel padding out of attention keys",
-                    "status": "closed",
+                    "number": 851,
+                    "url": "https://github.com/xdit-project/xDiT/pull/851",
+                    "title": "fix(sp): handle padding across the remaining transformer wrappers",
+                    "status": "merged",
                     "draft": false
                   }
                 ]
@@ -170,6 +451,26 @@
                 ]
               }
             ]
+          },
+          {
+            "title": "Wan patch-embedding layout",
+            "kind": "independent",
+            "analysis": "Restoring contiguous patch embeddings reduced median inference latency by 6.3% with Ulysses and 7.0% with Ring on two B200s for the tested Wan2.1 1.3B workload, with bit-identical outputs.",
+            "steps": [
+              {
+                "label": "Contiguous patch embeddings",
+                "prs": [
+                  {
+                    "repo": "xdit-project/xDiT",
+                    "number": 861,
+                    "url": "https://github.com/xdit-project/xDiT/pull/861",
+                    "title": "perf(wan): keep the residual stream contiguous after patch embedding",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -178,33 +479,59 @@
         "name": "SGLang",
         "title": "Native diffusion serving and cache lifecycle",
         "area": "Generative Model Systems",
-        "summary": "Merged request-cache resets and FLUX guidance fixes improve diffusion inference correctness; proposed Ovis-Image serving extends model integration and attention consistency.",
+        "summary": "Merged request-cache and sharded attention fixes improve diffusion execution. Native Ovis-Image serving and its parallel numerics remain under review.",
         "expanded": false,
         "chains": [
           {
-            "title": "Native Ovis-Image integration",
-            "kind": "independent",
-            "analysis": "A native pipeline connects checkpoint mapping, text conditioning, CFG, TP/SP, offload, and image serving. The PR reports bitwise agreement with pinned Diffusers for tested single-GPU exact-tier runs on B200; parallel runs are checked against explicit BF16 noise controls. Unsupported features fail with explicit errors.",
+            "title": "Native Ovis-Image serving",
+            "kind": "dependency",
+            "analysis": "The open series introduces the Ovis-Image 7B transformer, adds CLI and API serving, and uses FP32 projection reductions to keep tensor-parallel and Ulysses results within the tested single-GPU BF16 reference error.",
             "steps": [
               {
-                "label": "Ovis-Image model and serving",
+                "label": "Native Ovis-Image transformer",
                 "prs": [
                   {
                     "repo": "sgl-project/sglang",
-                    "number": 43152,
-                    "url": "https://github.com/sgl-project/sglang/pull/43152",
-                    "title": "[Feat] ovis-image: add native Ovis-Image support",
-                    "status": "closed",
-                    "draft": true
+                    "number": 52099,
+                    "url": "https://github.com/sgl-project/sglang/pull/52099",
+                    "title": "[Feat] ovis-image: native Ovis-Image DiT (1/3)",
+                    "status": "open",
+                    "draft": false
+                  }
+                ]
+              },
+              {
+                "label": "Pipeline and serving",
+                "prs": [
+                  {
+                    "repo": "sgl-project/sglang",
+                    "number": 52100,
+                    "url": "https://github.com/sgl-project/sglang/pull/52100",
+                    "title": "[Feat] ovis-image: pipeline, serving, and cookbook (2/3)",
+                    "status": "open",
+                    "draft": false
+                  }
+                ]
+              },
+              {
+                "label": "TP and Ulysses numerical parity",
+                "prs": [
+                  {
+                    "repo": "sgl-project/sglang",
+                    "number": 52101,
+                    "url": "https://github.com/sgl-project/sglang/pull/52101",
+                    "title": "[Feat] ovis-image: keep TP and Ulysses on the reference numerics (3/3)",
+                    "status": "open",
+                    "draft": false
                   }
                 ]
               }
             ]
           },
           {
-            "title": "Request entry to expert state",
+            "title": "Request-local cache state",
             "kind": "independent",
-            "analysis": "Resetting all DiT caches when a request starts covers experts that never execute denoising step zero, preventing stale TeaCache/Spectrum state across requests.",
+            "analysis": "Merged fixes reset DiT cache state at request boundaries, separate TeaCache guidance branches, and release MiniMax H3 AdaLN slots if request preparation fails.",
             "steps": [
               {
                 "label": "Per-request DiT reset",
@@ -214,6 +541,32 @@
                     "number": 42437,
                     "url": "https://github.com/sgl-project/sglang/pull/42437",
                     "title": "[diffusion] Reset DiT cache state at the start of each request",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              },
+              {
+                "label": "TeaCache guidance lifecycle",
+                "prs": [
+                  {
+                    "repo": "sgl-project/sglang",
+                    "number": 42422,
+                    "url": "https://github.com/sgl-project/sglang/pull/42422",
+                    "title": "[diffusion] Fix TeaCache CFG state lifecycle and skip boundaries",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              },
+              {
+                "label": "MiniMax H3 AdaLN rollback",
+                "prs": [
+                  {
+                    "repo": "sgl-project/sglang",
+                    "number": 44806,
+                    "url": "https://github.com/sgl-project/sglang/pull/44806",
+                    "title": "[Fix] minimax-h3: fix AdaLN cache slot leak on preparation failure",
                     "status": "merged",
                     "draft": false
                   }
@@ -266,11 +619,64 @@
       {
         "repository": "vllm-project/vllm-omni",
         "name": "vLLM-Omni",
-        "title": "Error propagation in diffusion serving",
+        "title": "Diffusion serving and encoder correctness",
         "area": "Generative Model Systems",
-        "summary": "Typed validation errors retain their original API status through the single-GPU diffusion executor.",
+        "summary": "Merged fixes preserve Wan encoder parity, separate guidance caches, and keep the diffusion engine reusable after request failures.",
         "expanded": false,
         "chains": [
+          {
+            "title": "Wan VAE encoder parity",
+            "kind": "independent",
+            "analysis": "The fused encoder uses the same first-frame Conv2d as the unfused path. All 449 tests passed in the reported B200 run, including six channels-last posterior equality cases that failed on the baseline.",
+            "steps": [
+              {
+                "label": "First-frame convolution parity",
+                "prs": [
+                  {
+                    "repo": "vllm-project/vllm-omni",
+                    "number": 9321,
+                    "url": "https://github.com/vllm-project/vllm-omni/pull/9321",
+                    "title": "[Bugfix][Diffusion] Use the first-frame Conv2d in the fused Wan VAE encoder norm path",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Guidance-aware TeaCache",
+            "kind": "dependency",
+            "analysis": "Shared CFG execution separates conditional and unconditional TeaCache state. The follow-up stamps each branch explicitly to avoid inferring branch identity from call parity during step execution.",
+            "steps": [
+              {
+                "label": "Shared CFG cache contexts",
+                "prs": [
+                  {
+                    "repo": "vllm-project/vllm-omni",
+                    "number": 8475,
+                    "url": "https://github.com/vllm-project/vllm-omni/pull/8475",
+                    "title": "[Bugfix][Diffusion] Keep TeaCache CFG branches separate in the shared CFG helper",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              },
+              {
+                "label": "Explicit cache branch stamps",
+                "prs": [
+                  {
+                    "repo": "vllm-project/vllm-omni",
+                    "number": 8483,
+                    "url": "https://github.com/vllm-project/vllm-omni/pull/8483",
+                    "title": "[Bugfix][Diffusion] Stamp the CFG branch for TeaCache instead of inferring it from parity",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              }
+            ]
+          },
           {
             "title": "Typed worker errors",
             "kind": "independent",
@@ -284,6 +690,26 @@
                     "number": 8474,
                     "url": "https://github.com/vllm-project/vllm-omni/pull/8474",
                     "title": "[Bugfix] Keep client error status in the single-GPU diffusion executor",
+                    "status": "merged",
+                    "draft": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Offline request isolation",
+            "kind": "independent",
+            "analysis": "A request-scoped error no longer shuts down the offline engine, and subsequent requests can reuse it.",
+            "steps": [
+              {
+                "label": "Offline engine recovery",
+                "prs": [
+                  {
+                    "repo": "vllm-project/vllm-omni",
+                    "number": 8450,
+                    "url": "https://github.com/vllm-project/vllm-omni/pull/8450",
+                    "title": "[Bugfix] Keep the offline Omni engine alive after a non-fatal request error",
                     "status": "merged",
                     "draft": false
                   }
@@ -424,9 +850,55 @@
         "name": "FastVideo",
         "title": "Hardware-aware video inference and training",
         "area": "GPU Training & Inference",
-        "summary": "Merged Triton layout fusion removes GPU passes; proposed GB10 inference and NVFP4 training extend hardware coverage.",
+        "summary": "Merged GPU kernel and memory improvements accelerate video inference and training. A native MAGI-2 Preview port adds proposed text- and image-conditioned audio-video generation.",
         "expanded": false,
         "chains": [
+          {
+            "title": "Native MAGI-2 Preview",
+            "kind": "stages",
+            "analysis": "Open PRs cover 540p text-to-video with audio and image conditioning on the native preview DiT. A draft adds the 1080p refiner and Turbo VAE, with reported full-weight runs on B200 and H100.",
+            "steps": [
+              {
+                "label": "540p text-to-video and audio",
+                "prs": [
+                  {
+                    "repo": "hao-ai-lab/FastVideo",
+                    "number": 2139,
+                    "url": "https://github.com/hao-ai-lab/FastVideo/pull/2139",
+                    "title": "[new-model] Port MAGI-2 Preview: 540p text-to-video with audio (1/3)",
+                    "status": "open",
+                    "draft": false
+                  }
+                ]
+              },
+              {
+                "label": "540p image conditioning",
+                "prs": [
+                  {
+                    "repo": "hao-ai-lab/FastVideo",
+                    "number": 2140,
+                    "url": "https://github.com/hao-ai-lab/FastVideo/pull/2140",
+                    "title": "[new-model] Port MAGI-2 Preview: 540p image-to-video with audio (3/3)",
+                    "status": "open",
+                    "draft": false
+                  }
+                ]
+              },
+              {
+                "label": "1080p refiner and Turbo VAE",
+                "prs": [
+                  {
+                    "repo": "hao-ai-lab/FastVideo",
+                    "number": 2142,
+                    "url": "https://github.com/hao-ai-lab/FastVideo/pull/2142",
+                    "title": "[new-model] Port MAGI-2 Preview: 1080p text-to-video with refiner and Turbo VAE (2/3)",
+                    "status": "draft",
+                    "draft": true
+                  }
+                ]
+              }
+            ]
+          },
           {
             "title": "SM100 and GB10 inference",
             "kind": "dependency",
@@ -454,6 +926,26 @@
                     "url": "https://github.com/hao-ai-lab/FastVideo/pull/1948",
                     "title": "[perf] Enable VSA64 fused layout on DGX Spark GB10",
                     "status": "open",
+                    "draft": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "SM100 training attention",
+            "kind": "independent",
+            "analysis": "Full-tile forward and 64 × 128 backward tiling reduce step latency by 10.9% in the reported fixed-batch Wan2.1 1.3B SP2 training case on two B200s, with bitwise-equal tested outputs and gradients.",
+            "steps": [
+              {
+                "label": "Long-sequence Attn-QAT tiling",
+                "prs": [
+                  {
+                    "repo": "hao-ai-lab/FastVideo",
+                    "number": 1899,
+                    "url": "https://github.com/hao-ai-lab/FastVideo/pull/1899",
+                    "title": "[perf] Default SM100 long-sequence Attn-QAT tiling",
+                    "status": "merged",
                     "draft": false
                   }
                 ]
@@ -524,332 +1016,13 @@
         ]
       },
       {
-        "repository": "RL-Align/RL-Kernel",
-        "name": "RL-Kernel",
-        "title": "Model operators and numerical contracts",
-        "area": "GPU Training & Inference",
-        "summary": "Merged CUDA dispatch fixes and proposed kernels target numerical correctness, distributed reproducibility, and logprob efficiency.",
-        "expanded": false,
-        "chains": [
-          {
-            "title": "MiniMax-H3 conditioning and integration",
-            "kind": "stages",
-            "analysis": "These representative stages belong to a larger proposed stack spanning conditioning, normalization and sequence-parallel reductions. H100 follow-ups extend validation to real 33B forward/backward execution, rollout/train drift controls, and a 638-tensor checkpoint mapper with a vLLM-Omni adapter for four fused projections. Strict execution is repeatable, while unbound video projections still introduce trajectory drift; zero drift was measured only with those projections diagnostically bound. Adapter validation is limited to TP1, and no speedup is claimed.",
-            "steps": [
-              {
-                "label": "AdaLN projection",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 485,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/485",
-                    "title": "[WS1][CUDA][MiniMax-H3] adaln_projection_3mod: three-modality AdaLN projection (RFC #420 stack 3/10)",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              },
-              {
-                "label": "Fused norm and modulation",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 487,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/487",
-                    "title": "[WS1][CUDA][MiniMax-H3] h3_rmsnorm: RMSNorm with fused AdaLN modulation (RFC #420 stack 5/10)",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              },
-              {
-                "label": "Sequence-parallel reductions",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 494,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/494",
-                    "title": "[WS2][CUDA][MiniMax-H3] sp_norm_adaln: sequence-parallel norm/AdaLN/gated residual, byte-equal to WS1 (RFC #420 stack 9/10)",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              },
-              {
-                "label": "One-block drift validation",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 539,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/539",
-                    "title": "[WS1][CUDA][MiniMax-H3] ws1_one_h3_block + full-model qualification: block 0 node-by-node and 50-block/generation gates (RFC #420 stack 10/10)",
-                    "status": "closed",
-                    "draft": false
-                  }
-                ]
-              },
-              {
-                "label": "Full-model drift controls",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 571,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/571",
-                    "title": "[WS1][CUDA][MiniMax-H3] ws1_full_h3_transformer and ws1_dual_trajectory: 33B forward/backward and rollout-vs-train control (RFC #420 stack 5/7)",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              },
-              {
-                "label": "Checkpoint mapping and rollout adapter",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 575,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/575",
-                    "title": "[WS1][CUDA][MiniMax-H3] checkpoint mapper and the vLLM-Omni rollout adapter (RFC #420 stack 7/7)",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Qwen3-Next normalization",
-            "kind": "dependency",
-            "analysis": "The stack restores CUDA dispatch, specifies zero-centred normalization, adds gated forward/backward kernels, then defines GDN decode-state goldens. The final stage supplies PyTorch recurrent and convolution state references. Reference and provider checks expose casting and state differences before model integration.",
-            "steps": [
-              {
-                "label": "CUDA dispatch",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 466,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/466",
-                    "title": "[WS1][CUDA][Qwen3-Next] Restore CUDA dispatch for rms_norm (RFC #428 stack 1/4)",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              },
-              {
-                "label": "Zero-centred RMSNorm",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 467,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/467",
-                    "title": "[WS1][CUDA][Qwen3-Next] C1: zero-centred RMSNorm references and CUDA kernel (RFC #428 stack 2/4)",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              },
-              {
-                "label": "Gated RMSNorm",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 468,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/468",
-                    "title": "[WS1][CUDA][Qwen3-Next] Gated RMSNorm CUDA kernel for the GDN block (RFC #428 stack 3/4)",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              },
-              {
-                "label": "Decode-state contracts",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 469,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/469",
-                    "title": "[WS1][CUDA][Qwen3-Next] C6: GDN decode-step goldens and recurrent/conv state contract (RFC #428 stack 4/4)",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Qwen3-Next integration and reproducibility",
-            "kind": "dependency",
-            "analysis": "The merged stack connects MoE routing, TP4 model execution, rollout/recompute checks and fixed-order distributed logprobs. Recorded B200 reruns verify 97/97 batch-invariance cells and invariant digests at 17 TP4 points across 13 NCCL settings. Selected-token logprobs and LSE match TP1 on the same logits; entropy remains TP-degree dependent. An EP4 follow-up verifies 16/16 rollout/recompute cases and 97/97 batch-invariance cells. EP4 retains its own numerical profile, and its training and checkpoint-export paths remain disabled.",
-            "steps": [
-              {
-                "label": "MoE route/combine",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 503,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/503",
-                    "title": "[WS1][CUDA][Qwen3-Next] MoE route/combine contract with a batch-invariant grouped expert GEMM (RFC #428 stack 5/11)",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              },
-              {
-                "label": "TP4 model mixers",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 507,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/507",
-                    "title": "[WS1][CUDA][Qwen3-Next] TP4 GDN, convolution and D=256 attention mixers on real weights (RFC #428 stack 6/11)",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              },
-              {
-                "label": "Rollout/recompute chain",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 543,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/543",
-                    "title": "[WS1][CUDA][Qwen3-Next] Full-model chain: vLLM rollout vs VIME recompute, raw-bit through two updates and a reload (RFC #428 stack 7/11)",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              },
-              {
-                "label": "Batch-invariance validation",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 544,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/544",
-                    "title": "[WS1][CUDA][Qwen3-Next] Batch-invariance matrix for the full model, 97/97 cells bitwise (RFC #428 stack 8/11)",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              },
-              {
-                "label": "Distributed logprob parity",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 549,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/549",
-                    "title": "[WS1][CUDA][Qwen3-Next] TP distributed logprob parity: fixed reduction order, selected-token logprob exact across NCCL settings (RFC #428 stack 9/11)",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              },
-              {
-                "label": "Expert-parallel rollout/replay",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 557,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/557",
-                    "title": "[WS1][CUDA][Qwen3-Next] EP4 distributed logprob parity: expert-parallel MoE, full-model L2 bitwise on TP4 x EP4 (RFC #428 stack 10/11)",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Memory-efficient logp backward",
-            "kind": "independent",
-            "analysis": "A fused CUDA backward writes the returned gradient directly, with no extra temporary workspace; older builds retain a bounded chunked fallback. For BF16 logits with 32,768 rows and vocabulary 151,936 on one B200, the PR reports forward/backward peak memory falling from 46.37 to 9.27 GiB and median latency from 57.1 to 27.2 ms versus the previous VJP. The peak still includes the returned gradient.",
-            "steps": [
-              {
-                "label": "Fused logp backward",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 495,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/495",
-                    "title": "perf(logp): fused zero-workspace backward for the generic CUDA fused logp (#174)",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Recursive deterministic autograd",
-            "kind": "independent",
-            "analysis": "An independent deterministic LogP path composes reusable VJP/JVP primitives and torch.func rules while retaining the first-order fast path. Fresh single-B200 tests cover derivative orders 1–8 in four precisions, with additional FP64 reverse-mode checks through order 10; hardware skips remain separate from passes. External performance for the expanded contract is unmeasured, and the memory figures above apply only to the generic backward proposal.",
-            "steps": [
-              {
-                "label": "Recursive LogP autograd",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 547,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/547",
-                    "title": "feat(cuda): enable recursive deterministic LogP autograd on B200",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "title": "Distributed training with ring context parallelism",
-            "kind": "independent",
-            "analysis": "A 50-block MiniMax-H3 forward/backward step on two four-H100 nodes matched the single-GPU reference for 350 sharded projection gradients. Unsharded parameters were frozen during validation.",
-            "steps": [
-              {
-                "label": "MiniMax-H3 ring context parallelism",
-                "prs": [
-                  {
-                    "repo": "RL-Align/RL-Kernel",
-                    "number": 701,
-                    "url": "https://github.com/RL-Align/RL-Kernel/pull/701",
-                    "title": "[WS2][CUDA][MiniMax-H3] ws2 full model: ring context parallel, CP weight gradients and the 50-block H3 on TP x CP x SP, bitwise against the single-GPU run (RFC #420 follow-up 3/3)",
-                    "status": "merged",
-                    "draft": false
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
         "repository": "Dao-AILab/flash-attention",
         "name": "FlashAttention",
         "title": "SM100 attention kernels and validation",
         "area": "GPU Training & Inference",
-        "summary": "Merged SM100 forward cache isolation prevents NaN contamination from unused V-cache entries; proposed work addresses backward correctness, scheduling, and reproducible validation.",
+        "summary": "A merged SM100 forward fix prevents NaN contamination from unused V-cache entries. Open work covers launch scheduling and reproducible validation.",
         "expanded": false,
         "chains": [
-          {
-            "title": "dV memory transfers",
-            "kind": "independent",
-            "analysis": "Deriving V tensor-memory transfers independently of Q/K fixes the SM100 dV epilogue when forward succeeds but backward silently uses the wrong transfer width.",
-            "steps": [
-              {
-                "label": "Asymmetric-head dV",
-                "prs": [
-                  {
-                    "repo": "Dao-AILab/flash-attention",
-                    "number": 2975,
-                    "url": "https://github.com/Dao-AILab/flash-attention/pull/2975",
-                    "title": "[CuTe, Bwd, SM100] Fix dV epilogue for asymmetric head dimensions",
-                    "status": "closed",
-                    "draft": false
-                  }
-                ]
-              }
-            ]
-          },
           {
             "title": "Cache-safe forward",
             "kind": "independent",
@@ -916,7 +1089,7 @@
           {
             "title": "Rendering contracts",
             "kind": "stages",
-            "analysis": "Empty scenes retain background outputs and gradient shapes; depth-mode backward handles strided gradients and median-depth channels; degenerate masked selections return a differentiable zero without leaking excluded NaN/Inf values. Targeted regressions cover packed/unpacked rendering, geometry gradients, and zero-loss backward.",
+            "analysis": "Empty scenes retain background outputs and gradient shapes; depth-mode backward handles strided gradients and median-depth channels; degenerate masked selections return a differentiable zero without leaking excluded NaN/Inf values. Targeted regressions cover packed/unpacked rendering, geometry gradients, and zero-loss backward. A separate 2DGS proposal normalizes packed and non-packed direct-color layouts while preserving gradient flow.",
             "steps": [
               {
                 "label": "Empty-scene inputs",
@@ -956,6 +1129,19 @@
                     "draft": false
                   }
                 ]
+              },
+              {
+                "label": "Direct-color layout normalization",
+                "prs": [
+                  {
+                    "repo": "nerfstudio-project/gsplat",
+                    "number": 1080,
+                    "url": "https://github.com/nerfstudio-project/gsplat/pull/1080",
+                    "title": "[fix] Normalize 2DGS direct color layouts",
+                    "status": "open",
+                    "draft": false
+                  }
+                ]
               }
             ]
           },
@@ -984,9 +1170,9 @@
       {
         "repository": "facebookresearch/pytorch3d",
         "name": "PyTorch3D",
-        "title": "Camera visibility and bounded box overlap",
+        "title": "Camera-space visibility",
         "area": "3D Geometry & Differentiable Rendering",
-        "summary": "Proposed visibility and bounded box-clipping fixes prevent invalid feature sampling and CUDA buffer overflow.",
+        "summary": "An open view-sampling fix rejects points behind the camera before their projections can contribute sampled features.",
         "expanded": false,
         "chains": [
           {
@@ -1008,39 +1194,6 @@
                 ]
               }
             ]
-          },
-          {
-            "title": "Bounded box clipping",
-            "kind": "dependency",
-            "analysis": "A bounded CUDA workspace first prevents triangle-buffer overflow. Polygon clipping then bounds each clipped triangle to nine vertices, removes that workspace, and aligns CPU/CUDA treatment of coincident faces. On one B200, the PR reports 100 × 100 box pairs dropping from 1.315 to 0.675 ms versus valid upstream controls, using the median of 31 CUDA-event samples; the 22-test box-IoU module passes.",
-            "steps": [
-              {
-                "label": "CUDA capacity bounds",
-                "prs": [
-                  {
-                    "repo": "facebookresearch/pytorch3d",
-                    "number": 2059,
-                    "url": "https://github.com/facebookresearch/pytorch3d/pull/2059",
-                    "title": "Fix CUDA box IoU triangle buffer capacity",
-                    "status": "closed",
-                    "draft": false
-                  }
-                ]
-              },
-              {
-                "label": "Bounded polygon clipping",
-                "prs": [
-                  {
-                    "repo": "facebookresearch/pytorch3d",
-                    "number": 2060,
-                    "url": "https://github.com/facebookresearch/pytorch3d/pull/2060",
-                    "title": "Clip box triangles as polygons in box3d_overlap",
-                    "status": "closed",
-                    "draft": false
-                  }
-                ]
-              }
-            ]
           }
         ]
       },
@@ -1049,13 +1202,13 @@
         "name": "NVIDIA Warp",
         "title": "Numerical stability and sparse GPU products",
         "area": "3D Geometry & Differentiable Rendering",
-        "summary": "Draft FP16 SVD and proposed zero-adjoint fixes address forward and backward NaNs; proposed sparse extensions add mixed-precision arithmetic and optional CUDA row packing.",
+        "summary": "Open proposals improve SVD numerical behavior and mixed-precision sparse products, and correct CPU OpenGL buffer device handling.",
         "expanded": false,
         "chains": [
           {
             "title": "SVD3 forward precision",
             "kind": "independent",
-            "analysis": "Input scaling and FP32 decomposition produce half-precision factors while preserving public signatures and existing adjoints. Reported CPU/B200 tests cover zero, rank-deficient, repeated-singular-value, and scaled inputs. The forward-only contribution remains draft pending maintainer guidance.",
+            "analysis": "Input scaling and FP32 decomposition produce half-precision factors while preserving public signatures and existing adjoints. Reported CPU and B200 checks cover zero, rank-deficient, repeated-singular-value, and scaled inputs. The proposal covers the forward path.",
             "steps": [
               {
                 "label": "FP16 SVD3 forward",
@@ -1118,6 +1271,26 @@
                     "number": 2073,
                     "url": "https://github.com/NVIDIA/warp/pull/2073",
                     "title": "Add optional row-packed CUDA BSR products (GH-2069)",
+                    "status": "open",
+                    "draft": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "CPU OpenGL buffer handling",
+            "kind": "independent",
+            "analysis": "The proposed renderer fix keeps CPU OpenGL buffer mappings on a CPU-safe path, with coverage for renderer and buffer behavior.",
+            "steps": [
+              {
+                "label": "CPU OpenGL buffer mappings",
+                "prs": [
+                  {
+                    "repo": "NVIDIA/warp",
+                    "number": 2121,
+                    "url": "https://github.com/NVIDIA/warp/pull/2121",
+                    "title": "Fix CPU OpenGL buffer mappings (GH-2120)",
                     "status": "open",
                     "draft": false
                   }
