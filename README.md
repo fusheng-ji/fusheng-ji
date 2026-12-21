@@ -63,9 +63,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 ### GPU Training &amp; Inference
 
-- **[RL-Kernel](https://github.com/RL-Align/RL-Kernel)** · Core Maintainer · Multimodal Training and Rollout
-
-  Multimodal model work centers on bitwise training–rollout consistency, with merged MiniMax H3 CUDA and LoRA work and ongoing image and streaming validation.
+- **[RL-Kernel](https://github.com/RL-Align/RL-Kernel)**
 
   <details>
 
@@ -91,9 +89,9 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
     Shared MoE layer and vLLM binding [#1079](https://github.com/RL-Align/RL-Kernel/pull/1079 "feat(moe): a strict MoE layer shared by rollout and training, its vLLM binding, and a row-invariant router (#872 task 25, 3/4)") (Merged) → Megatron binding and route replay [#1080](https://github.com/RL-Align/RL-Kernel/pull/1080 "feat(megatron): bind the strict MoE layer to Megatron-core MoELayer, with Megatron and Miles routing replay (#872 task 25, 4/4)") (Merged)
 
-  - **Distributed log-probability replay.** Merged expert parallelism for Kimi K3.1 fixes expert ownership and combine order. An open full-checkpoint validation PR reports that 2,848 selected-token log-probabilities match a streamed single-GPU reference bit-for-bit in the checked layouts on 16 and 32 B200s.
+  - **Selected PRs.**
 
-    Kimi K3.1 expert parallelism [#984](https://github.com/RL-Align/RL-Kernel/pull/984 "[Kimi-K3.1] EP4/EP8/EP16/EP32 latent-MoE expert parallelism: fail-closed ownership, NCCL dispatch, slot-order combine &amp; R3 replay (RFC #924 item 32)") (Merged) · Full-checkpoint replay [#1041](https://github.com/RL-Align/RL-Kernel/pull/1041 "[Kimi-K3.1] Full-checkpoint strict logprob across the qualified TP/PP/CP/EP cells, with an exact checked-cell table (RFC #924 item 38)") (Open)
+    Kimi K3.1 expert parallelism [#984](https://github.com/RL-Align/RL-Kernel/pull/984 "[Kimi-K3.1] EP4/EP8/EP16/EP32 latent-MoE expert parallelism: fail-closed ownership, NCCL dispatch, slot-order combine &amp; R3 replay (RFC #924 item 32)") (Merged)
 
   - **Qwen3-Next reproducibility.** Merged work qualifies fixed-order tensor-parallel and expert-parallel replay. A separate strict-path ablation reports matching rollout and replay log-probabilities across 20,604 evaluated GSM8K tokens on H100 and B200 in the strict baseline.
 
@@ -159,9 +157,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 ### Generative Model Systems
 
-- **[xDiT](https://github.com/xdit-project/xDiT)** · Reliable distributed generation
-
-  Merged request isolation, padding and execution-ownership fixes strengthen distributed generation, with measured Wan layout gains.
+- **[xDiT](https://github.com/xdit-project/xDiT)**
 
   <details>
 
@@ -179,9 +175,9 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
     Valid-token attention boundaries [#851](https://github.com/xdit-project/xDiT/pull/851 "fix(sp): handle padding across the remaining transformer wrappers") (Merged) · Mixed-length prompt masks [#856](https://github.com/xdit-project/xDiT/pull/856 "fix(sp): honour prompt padding masks for batched prompts of different lengths") (Open)
 
-  - **Cache layout and execution ownership.** Draft changes align PipeFusion warmup and patch-mode KV layouts, exclude Ideogram padding, and pad/unpad uneven HunyuanVideo shards. A separate runner fix assigns prompt splitting, output gathering, and parallel VAE ownership to one layer each, preventing double processing and missing outputs. These are independent execution contracts, with draft paths still under review.
+  - **Selected PRs.**
 
-    Patch-major KV cache [#899](https://github.com/xdit-project/xDiT/pull/899 "fix(cache): store the Ulysses PipeFusion KV cache patch-major") (Draft) · Ideogram attention bounds [#900](https://github.com/xdit-project/xDiT/pull/900 "fix(ideogram4): keep sequence-parallel padding out of attention") (Draft) · HunyuanVideo shard boundaries [#901](https://github.com/xdit-project/xDiT/pull/901 "fix(hunyuan-video): pad sequence-parallel shards when tokens do not divide evenly") (Draft) · Runner and wrapper ownership [#902](https://github.com/xdit-project/xDiT/pull/902 "fix(runner): let one layer own DP, output rank and parallel VAE for legacy pipelines") (Merged)
+    Patch-major KV cache [#899](https://github.com/xdit-project/xDiT/pull/899 "fix(cache): store the Ulysses PipeFusion KV cache patch-major") (Open) · HunyuanVideo shard boundaries [#901](https://github.com/xdit-project/xDiT/pull/901 "fix(hunyuan-video): pad sequence-parallel shards when tokens do not divide evenly") (Draft) · Runner and wrapper ownership [#902](https://github.com/xdit-project/xDiT/pull/902 "fix(runner): let one layer own DP, output rank and parallel VAE for legacy pipelines") (Merged)
 
   - **Wan patch-embedding layout.** Restoring contiguous patch embeddings reduced median inference latency by 6.3% with Ulysses and 7.0% with Ring on two B200s for the tested Wan2.1 1.3B workload, with bit-identical outputs.
 
@@ -323,7 +319,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   </details>
 
-<sub>Selected public contributions · PR status verified 2026-12-16.</sub>
+<sub>Selected public contributions · PR status verified 2026-12-21.</sub>
 
 <!-- OPEN-SOURCE:END -->
 

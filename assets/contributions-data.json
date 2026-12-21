@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "verified_on": "2026-12-16",
+  "verified_on": "2026-12-21",
   "data": {
     "username": "fusheng-ji",
     "introduction": "Selected engineering contributions span generative model execution, GPU kernels, and differentiable rendering. Each repository is an independent project.",
@@ -191,7 +191,7 @@
                     "number": 1041,
                     "url": "https://github.com/RL-Align/RL-Kernel/pull/1041",
                     "title": "[Kimi-K3.1] Full-checkpoint strict logprob across the qualified TP/PP/CP/EP cells, with an exact checked-cell table (RFC #924 item 38)",
-                    "status": "open",
+                    "status": "closed",
                     "draft": false
                   }
                 ]
@@ -406,8 +406,8 @@
                     "number": 899,
                     "url": "https://github.com/xdit-project/xDiT/pull/899",
                     "title": "fix(cache): store the Ulysses PipeFusion KV cache patch-major",
-                    "status": "draft",
-                    "draft": true
+                    "status": "open",
+                    "draft": false
                   }
                 ]
               },
@@ -419,7 +419,7 @@
                     "number": 900,
                     "url": "https://github.com/xdit-project/xDiT/pull/900",
                     "title": "fix(ideogram4): keep sequence-parallel padding out of attention",
-                    "status": "draft",
+                    "status": "closed",
                     "draft": true
                   }
                 ]
