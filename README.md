@@ -177,7 +177,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   - **Selected PRs.**
 
-    Patch-major KV cache [#899](https://github.com/xdit-project/xDiT/pull/899 "fix(cache): store the Ulysses PipeFusion KV cache patch-major") (Open) · HunyuanVideo shard boundaries [#901](https://github.com/xdit-project/xDiT/pull/901 "fix(hunyuan-video): pad sequence-parallel shards when tokens do not divide evenly") (Draft) · Runner and wrapper ownership [#902](https://github.com/xdit-project/xDiT/pull/902 "fix(runner): let one layer own DP, output rank and parallel VAE for legacy pipelines") (Merged)
+    Patch-major KV cache [#899](https://github.com/xdit-project/xDiT/pull/899 "fix(cache): store the Ulysses PipeFusion KV cache patch-major") (Merged) · HunyuanVideo shard boundaries [#901](https://github.com/xdit-project/xDiT/pull/901 "fix(hunyuan-video): pad sequence-parallel shards when tokens do not divide evenly") (Open) · Runner and wrapper ownership [#902](https://github.com/xdit-project/xDiT/pull/902 "fix(runner): let one layer own DP, output rank and parallel VAE for legacy pipelines") (Merged)
 
   - **Wan patch-embedding layout.** Restoring contiguous patch embeddings reduced median inference latency by 6.3% with Ulysses and 7.0% with Ring on two B200s for the tested Wan2.1 1.3B workload, with bit-identical outputs.
 
@@ -319,7 +319,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   </details>
 
-<sub>Selected public contributions · PR status verified 2026-12-21.</sub>
+<sub>Selected public contributions · PR status verified 2026-12-28.</sub>
 
 <!-- OPEN-SOURCE:END -->
 

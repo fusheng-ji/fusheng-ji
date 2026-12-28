@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "verified_on": "2026-12-21",
+  "verified_on": "2026-12-28",
   "data": {
     "username": "fusheng-ji",
     "introduction": "Selected engineering contributions span generative model execution, GPU kernels, and differentiable rendering. Each repository is an independent project.",
@@ -406,7 +406,7 @@
                     "number": 899,
                     "url": "https://github.com/xdit-project/xDiT/pull/899",
                     "title": "fix(cache): store the Ulysses PipeFusion KV cache patch-major",
-                    "status": "open",
+                    "status": "merged",
                     "draft": false
                   }
                 ]
@@ -432,8 +432,8 @@
                     "number": 901,
                     "url": "https://github.com/xdit-project/xDiT/pull/901",
                     "title": "fix(hunyuan-video): pad sequence-parallel shards when tokens do not divide evenly",
-                    "status": "draft",
-                    "draft": true
+                    "status": "open",
+                    "draft": false
                   }
                 ]
               },
