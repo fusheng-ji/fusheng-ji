@@ -23,35 +23,65 @@ My research focuses on **video generation and 3D/4D reconstruction**, from camer
 
 ## Experiences
 
-- **[RL-Kernel](https://github.com/RL-Align/RL-Kernel) — Bitwise Training–Rollout Consistency for Multimodal Models**\
-  *Core Maintainer · Dec 2026–Present*
+<details>
+
+  <summary><a href="https://github.com/RL-Align/RL-Kernel"><strong>RL-Kernel</strong></a> · Bitwise Training–Rollout Consistency for Multimodal Models · Dec 2026–Present</summary>
+
+  *Core Maintainer*
 
   Led development of the MiniMax H3 CUDA stack for RL post-training, achieving bitwise rollout–recompute agreement and a zero log-probability gap across 100 LoRA FlowGRPO steps on NVIDIA Hopper and Blackwell GPUs.
 
-- **[Agile Robots SE](https://www.agile-robots.com/en/) — Cross-Embodiment Video Generation**  
-  *Research Intern · Apr 2026–Present*
+</details>
+
+<details>
+
+  <summary><a href="https://www.agile-robots.com/en/"><strong>Agile Robots SE</strong></a> · Cross-Embodiment Video Generation · Apr 2026–Present</summary>
+
+  *Research Intern*
 
   Developing cross-embodiment video generation to translate egocentric human demonstrations into robot-domain videos for policy learning in dexterous manipulation.
 
-- **[TUM Visual Computing](https://niessnerlab.org/) — Camera-Controlled Video Generation**  
-  *Master's Thesis · Feb 2026–Present*
+</details>
+
+<details>
+
+  <summary><a href="https://niessnerlab.org/"><strong>TUM Visual Computing</strong></a> · Camera-Controlled Video Generation · Feb 2026–Present</summary>
+
+  *Master's Thesis*
 
   Developing camera-controlled video diffusion to synthesize human motion and human–scene interactions across changing viewpoints.
 
-- **[TUM Visual Computing](https://niessnerlab.org/) — 3D-Aware Avatar Animation**  
-  *Guided Research · Apr 2025–Mar 2026*
+</details>
+
+<details>
+
+  <summary><a href="https://niessnerlab.org/"><strong>TUM Visual Computing</strong></a> · 3D-Aware Avatar Animation · Apr 2025–Mar 2026</summary>
+
+  *Guided Research*
 
   Developed [ViDS](https://fusheng-ji.github.io/ViDS/) by conditioning video diffusion on 3D face tracking, enabling identity-preserving, long-form portrait animation from a single image.
 
-- **[TUM Computer Vision Group](https://cvg.cit.tum.de/) — Sparse-View 3D Reconstruction**  
-  *Guided Research · Feb 2024–Aug 2025 · In collaboration with [Oxford VGG](https://www.robots.ox.ac.uk/~vgg/)*
+</details>
+
+<details>
+
+  <summary><a href="https://cvg.cit.tum.de/"><strong>TUM Computer Vision Group</strong></a> · Sparse-View 3D Reconstruction · Feb 2024–Aug 2025</summary>
+
+  *Guided Research · In collaboration with [Oxford VGG](https://www.robots.ox.ac.uk/~vgg/)*
 
   Co-developed [CSG-Fusion](https://openaccess.thecvf.com/content/ICCV2025W/E2E3D/html/Xia_CSG-Fusion_Consistent_Sparse-View_Gaussian_Splatting_via_Matching-based_Fusion_ICCVW_2025_paper.html) through matching-based pruning, mask-based feature aggregation, cross-view supervision, and experimental evaluation for compact, consistent sparse-view 3D reconstruction.
 
-- **[ImFusion GmbH](https://www.imfusion.com/) / [TUM CAMP](https://www.cs.cit.tum.de/camp/) — Online Long-Term Video Tracking**  
-  *Research Intern · Aug 2024–Apr 2025*
+</details>
+
+<details>
+
+  <summary><a href="https://www.imfusion.com/"><strong>ImFusion GmbH</strong></a> / <a href="https://www.cs.cit.tum.de/camp/"><strong>TUM CAMP</strong></a> · Online Long-Term Video Tracking · Aug 2024–Apr 2025</summary>
+
+  *Research Intern*
 
   Implemented online inference and EMA-flow initialization for [LiteTracker](https://arxiv.org/abs/2504.09904), supporting low-latency, frame-by-frame tissue tracking in endoscopic video streams.
+
+</details>
 
 ---
 

@@ -39,9 +39,9 @@ README 保留三个领域和 11 个项目。2026-10-12 补入 11 个关联 PR，
 
 开源贡献折叠区内按技术主题列出条目，每项包含分析和 PR 链路。真实依赖使用箭头，独立模块使用间隔点。
 
-页面顺序为 About Me（含 NOTE）→ Experiences → Open Source Contributions。`Experiences` 先展示视频生成与重建研究背景，开源贡献随后展示工程能力。五段经历包含 Agile Robots、TUM 硕士论文、ViDS、CSG-Fusion 和 ImFusion；每段仅保留机构、研究主题、角色或项目性质、日期及一句职责介绍，项目链接保留在简介中。当前研究使用进行时，Oxford VGG 标注为合作机构。该部分在生成标记之外，按人工履历维护，不由每周 PR 更新改写。
+页面顺序为 About Me（含 NOTE）→ Experiences → Open Source Contributions。`Experiences` 的六段经历各用一个独立的折叠区，标题行展示机构链接、研究主题和日期。展开后显示角色、职责和相关项目链接；Oxford VGG 标注为合作机构。该部分在生成标记之外，按人工履历维护，不由每周 PR 更新改写。
 
-本地 `output/experiences-evidence.json` 记录职责依据及此前版本差异，不包含在上传包中。用户已确认 ViDS 标注为 Guided Research、CSG-Fusion 时间为 `Feb 2024–Aug 2025`、TUM 硕士论文时间为 `Feb 2026–Present`。五段经历的日期统一使用月份缩写、年份和连接号 `–`，不单独加粗。邮箱仅保留在顶部导航中，正文不再设置单独的联系模块或重复的邮箱邀请；NOTE 继续保留职位与博士申请意向，其余个人贡献表述保持原样。
+本地 `output/experiences-evidence.json` 记录职责依据及此前版本差异，不包含在上传包中。用户已确认 ViDS 标注为 Guided Research、CSG-Fusion 时间为 `Feb 2024–Aug 2025`、TUM 硕士论文时间为 `Feb 2026–Present`。经历日期统一使用月份缩写、年份和连接号 `–`，不单独加粗。邮箱仅保留在顶部导航中，正文不再设置单独的联系模块或重复的邮箱邀请；NOTE 继续保留职位与博士申请意向，其余个人贡献表述保持原样。
 
 ## 更新节奏与失败处理
 
