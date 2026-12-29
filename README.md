@@ -25,7 +25,7 @@ My research focuses on **video generation and 3D/4D reconstruction**, from camer
 
 <details>
 
-  <summary><a href="https://github.com/RL-Align/RL-Kernel"><strong>RL-Kernel</strong></a> · Bitwise Training–Rollout Consistency for Multimodal Models · 2026/12–Present</summary>
+  <summary><picture><img src="assets/experience-dates/2026-12_present.svg" alt="2026/12–Present" width="144" height="20" align="right"></picture><a href="https://github.com/RL-Align/RL-Kernel"><strong>RL-Kernel</strong></a> · Bitwise Training–Rollout Consistency for Multimodal Models</summary>
 
   *Core Maintainer*
 
@@ -35,7 +35,7 @@ My research focuses on **video generation and 3D/4D reconstruction**, from camer
 
 <details>
 
-  <summary><a href="https://www.agile-robots.com/en/"><strong>Agile Robots SE</strong></a> · Cross-Embodiment Video Generation · 2026/04–Present</summary>
+  <summary><picture><img src="assets/experience-dates/2026-04_present.svg" alt="2026/04–Present" width="144" height="20" align="right"></picture><a href="https://www.agile-robots.com/en/"><strong>Agile Robots SE</strong></a> · Cross-Embodiment Video Generation</summary>
 
   *Research Intern*
 
@@ -45,7 +45,7 @@ My research focuses on **video generation and 3D/4D reconstruction**, from camer
 
 <details>
 
-  <summary><a href="https://niessnerlab.org/"><strong>TUM Visual Computing</strong></a> · Camera-Controlled Video Generation · 2026/02–Present</summary>
+  <summary><picture><img src="assets/experience-dates/2026-02_present.svg" alt="2026/02–Present" width="144" height="20" align="right"></picture><a href="https://niessnerlab.org/"><strong>TUM Visual Computing</strong></a> · Camera-Controlled Video Generation</summary>
 
   *Master's Thesis*
 
@@ -55,7 +55,7 @@ My research focuses on **video generation and 3D/4D reconstruction**, from camer
 
 <details>
 
-  <summary><a href="https://niessnerlab.org/"><strong>TUM Visual Computing</strong></a> · 3D-Aware Avatar Animation · 2025/04–2026/03</summary>
+  <summary><picture><img src="assets/experience-dates/2025-04_2026-03.svg" alt="2025/04–2026/03" width="144" height="20" align="right"></picture><a href="https://niessnerlab.org/"><strong>TUM Visual Computing</strong></a> · 3D-Aware Avatar Animation</summary>
 
   *Guided Research*
 
@@ -65,7 +65,7 @@ My research focuses on **video generation and 3D/4D reconstruction**, from camer
 
 <details>
 
-  <summary><a href="https://cvg.cit.tum.de/"><strong>TUM Computer Vision Group</strong></a> · Sparse-View 3D Reconstruction · 2024/02–2025/08</summary>
+  <summary><picture><img src="assets/experience-dates/2024-02_2025-08.svg" alt="2024/02–2025/08" width="144" height="20" align="right"></picture><a href="https://cvg.cit.tum.de/"><strong>TUM Computer Vision Group</strong></a> · Sparse-View 3D Reconstruction</summary>
 
   *Guided Research · In collaboration with [Oxford VGG](https://www.robots.ox.ac.uk/~vgg/)*
 
@@ -75,7 +75,7 @@ My research focuses on **video generation and 3D/4D reconstruction**, from camer
 
 <details>
 
-  <summary><a href="https://www.imfusion.com/"><strong>ImFusion GmbH</strong></a> / <a href="https://www.cs.cit.tum.de/camp/"><strong>TUM CAMP</strong></a> · Online Long-Term Video Tracking · 2024/08–2025/04</summary>
+  <summary><picture><img src="assets/experience-dates/2024-08_2025-04.svg" alt="2024/08–2025/04" width="144" height="20" align="right"></picture><a href="https://www.imfusion.com/"><strong>ImFusion GmbH</strong></a> / <a href="https://www.cs.cit.tum.de/camp/"><strong>TUM CAMP</strong></a> · Online Long-Term Video Tracking</summary>
 
   *Research Intern*
 
