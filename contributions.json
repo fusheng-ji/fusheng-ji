@@ -1,7 +1,6 @@
 {
   "schema_version": 2,
   "username": "fusheng-ji",
-  "introduction": "Generative model systems, GPU kernels, and differentiable rendering.",
   "projects": [
     {
       "repository": "RL-Align/RL-Kernel",

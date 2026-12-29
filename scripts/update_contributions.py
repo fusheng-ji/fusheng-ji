@@ -113,7 +113,8 @@ def validate_config(config):
     username = config.get("username")
     if not isinstance(username, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}", username):
         raise UpdateError("Config must contain a valid GitHub username.")
-    _text(config.get("introduction"), "introduction")
+    if "introduction" in config:
+        _text(config["introduction"], "introduction")
     projects = config.get("projects")
     if not isinstance(projects, list) or not projects:
         raise UpdateError("projects must be a nonempty ordered list.")
@@ -268,7 +269,11 @@ def build_snapshot(items, config):
             ]
             result["chains"].append(result_chain)
         projects.append(result)
-    return dict(username=config["username"], introduction=config["introduction"], projects=projects)
+    snapshot = {"username": config["username"]}
+    if "introduction" in config:
+        snapshot["introduction"] = config["introduction"]
+    snapshot["projects"] = projects
+    return snapshot
 
 
 def markdown_text(value):
@@ -352,7 +357,8 @@ def _render_project(project):
 
 
 def render_section(snapshot, verified_on):
-    lines = [markdown_text(snapshot["introduction"]), ""]
+    introduction = snapshot.get("introduction")
+    lines = [markdown_text(introduction), ""] if introduction else []
     groups = {}
     for project in snapshot["projects"]:
         projects = groups.setdefault(project["area"], [])

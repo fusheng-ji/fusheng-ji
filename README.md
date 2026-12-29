@@ -16,8 +16,6 @@ My research focuses on **video generation and 3D/4D reconstruction**, from camer
 
 > [!NOTE]
 > I'm interested in **Research Scientist or Algorithm Engineer roles** focused on **video generation and 3D/4D reconstruction**.
->
-> I'm also seeking **Ph.D. opportunities starting in Fall 2027** in 3D/4D scene representation, video generation, and robot world models.
 
 ---
 
@@ -77,8 +75,6 @@ My research focuses on **video generation and 3D/4D reconstruction**, from camer
 ## Open Source Contributions
 
 <!-- OPEN-SOURCE:START -->
-
-Generative model systems, GPU kernels, and differentiable rendering.
 
 ### GPU Training &amp; Inference
 

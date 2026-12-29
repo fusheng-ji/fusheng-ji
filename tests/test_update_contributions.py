@@ -306,6 +306,15 @@ class SnapshotTests(unittest.TestCase):
 
 
 class RenderingTests(unittest.TestCase):
+    def test_section_starts_with_first_area_when_introduction_is_omitted(self):
+        settings = config()
+        introduction = settings.pop("introduction")
+        snapshot = updater.build_snapshot(fixtures(), settings)
+        self.assertNotIn("introduction", snapshot)
+        section = updater.render_section(snapshot, TODAY.isoformat())
+        self.assertTrue(section.startswith(f"### {settings['projects'][0]['area']}\n\n"))
+        self.assertNotIn(introduction, section)
+
     def interleaved_areas(self):
         settings = config()
         third = copy.deepcopy(settings["projects"][0])

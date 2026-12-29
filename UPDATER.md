@@ -29,7 +29,7 @@
 
 ## 简介与搜索可读性
 
-顶端关键词为 `Video Generation · 3D/4D Reconstruction · AI Infra`。姓名使用一级标题；About Me 保留 TUM 在读身份、Agile Robots 实习与同济学位，以视频生成和 3D/4D 重建为研究主线，具体关联相机可控视频扩散、avatar animation 与稀疏视角重建。AI infrastructure 和 CUDA/Triton GPU kernels 开源项目作为工程理解与实现能力的证据，体现分布式执行、数值正确性和内存效率。职位与博士申请意向统一放在 NOTE 中：视频生成及 3D/4D 重建方向的 Research Scientist 或 Algorithm Engineer，以及 Fall 2027 博士机会。贡献部分继续由 PR 链接、状态和实验条件支持，避免把 Open / Draft 写成已采用或生产成果。
+顶端关键词为 `Video Generation · 3D/4D Reconstruction · AI Infra`。姓名使用一级标题；About Me 保留 TUM 在读身份、Agile Robots 实习与同济学位，以视频生成和 3D/4D 重建为研究主线，具体关联相机可控视频扩散、avatar animation 与稀疏视角重建。AI infrastructure 和 CUDA/Triton GPU kernels 开源项目作为工程理解与实现能力的证据，体现分布式执行、数值正确性和内存效率。NOTE 展示求职方向，即视频生成及 3D/4D 重建相关的 Research Scientist 或 Algorithm Engineer 岗位。贡献部分继续由 PR 链接、状态和实验条件支持，避免把 Open / Draft 写成已采用或生产成果。
 
 文案参考 [ASu 的 great-resume](https://github.com/Hisn00w/ASu-skills/blob/main/skills/great-resume/SKILL.md)，按真实经历与可核验证据整理求职定位；SEO/GEO 内容依据 [Google 官方 AI 搜索指南](https://developers.google.com/search/docs/appearance/ai-features)，优化重点是可读文本、明确实体、可靠内容和语义层级。GitHub 托管页面的索引和页面级元数据由平台管理，本次仅调整 README 内容；无需加入隐藏关键词、JSON-LD 或额外 AI 文件。
 
@@ -41,7 +41,7 @@ README 保留三个领域和 11 个项目。2026-10-12 补入 11 个关联 PR，
 
 页面顺序为 About Me（含 NOTE）→ Experiences → Open Source Contributions。`Experiences` 的六段经历各用一个独立的折叠区，标题行左侧展示机构链接、角色和研究主题，右侧使用 `assets/experience-dates/` 中的日期图像。窄窗口使用 `-compact.svg`，修改日期时同步更新两版图像文字和 README 的 `alt`。展开后以列表展示职责和合作信息，相关链接随对应条目显示。该部分在生成标记之外，按人工履历维护，不由每周 PR 更新改写。
 
-本地 `output/experiences-evidence.json` 记录职责依据及此前版本差异，不包含在上传包中。用户已确认 ViDS 标注为 Guided Research、CSG-Fusion 时间为 `2024/02–2025/08`、TUM 硕士论文时间为 `2026/02–Present`。经历日期使用 `YYYY/MM`，用 `–` 连接起止日期，进行中的经历以 `Present` 结尾。邮箱仅保留在顶部导航中，正文不再设置单独的联系模块或重复的邮箱邀请；NOTE 继续保留职位与博士申请意向，其余个人贡献表述保持原样。
+本地 `output/experiences-evidence.json` 记录职责依据及此前版本差异，不包含在上传包中。用户已确认 ViDS 标注为 Guided Research、CSG-Fusion 时间为 `2024/02–2025/08`、TUM 硕士论文时间为 `2026/02–Present`。经历日期使用 `YYYY/MM`，用 `–` 连接起止日期，进行中的经历以 `Present` 结尾。邮箱仅保留在顶部导航中，正文不再设置单独的联系模块或重复的邮箱邀请。
 
 ## 更新节奏与失败处理
 
@@ -60,7 +60,7 @@ GitHub 对公开仓库 60 天无仓库活动的定时工作流会自动禁用。
 编辑 `contributions.json`：
 
 - `schema_version` 为 `2`，`username` 固定为 `fusheng-ji`。
-- `introduction` 是人工维护的英文导语。
+- `introduction` 是可选的人工维护英文导语。省略时，贡献区从首个领域标题开始。
 - 导语、项目摘要和技术分析直接描述工程问题、改动与收益，避免使用 `I`、`we`、`my`、`our` 等第一人称表达；未完成的工作保留在研语气。
 - `projects` 是有序数组。每个项目包含 `repository`（`owner/repo`）、`name`、`title`、`area`、`summary` 和 `expanded`。领域按其在数组中首次出现的顺序生成，同一领域内的项目保持人工数组顺序，不按日期或展开状态重新排列。不同领域的项目可在数组中交错，生成时仍会归入各自领域。
 - `area` 是人工维护的英文领域标题，渲染为 Markdown 三级标题（`###`）；交付版使用 `Generative Model Systems`、`GPU Training & Inference` 和 `3D Geometry & Differentiable Rendering`。领域只在组标题中显示，不在各项目折叠区重复添加标签。
