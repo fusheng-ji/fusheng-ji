@@ -131,6 +131,8 @@ def validate_config(config):
             _text(project.get(field), field)
         if type(project.get("expanded")) is not bool:
             raise UpdateError("expanded must be true or false.")
+        if type(project.get("keep_title_when_filtered", False)) is not bool:
+            raise UpdateError("keep_title_when_filtered must be true or false.")
         if "logo" in project:
             logo = project["logo"]
             if not isinstance(logo, dict):
@@ -253,6 +255,8 @@ def build_snapshot(items, config):
     projects = []
     for project in config["projects"]:
         result = {field: project[field] for field in ("repository", "name", "title", "area", "summary", "expanded")}
+        if project.get("keep_title_when_filtered", False):
+            result["keep_title_when_filtered"] = True
         if "logo" in project:
             result["logo"] = {field: project["logo"][field] for field in ("src", "alt")}
         result["chains"] = []
@@ -304,7 +308,9 @@ def _visible_project(project):
     visible = dict(project, chains=chains)
     if project_filtered:
         # Do not retain aggregate claims that may rely on a removed PR.
-        visible.update(title="", summary="")
+        visible["summary"] = ""
+        if not project.get("keep_title_when_filtered", False):
+            visible["title"] = ""
     return visible
 
 

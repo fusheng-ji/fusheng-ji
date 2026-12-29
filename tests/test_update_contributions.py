@@ -549,6 +549,13 @@ class RenderingTests(unittest.TestCase):
         self.assertNotIn(settings["projects"][0]["summary"], section)
         self.assertNotIn(settings["projects"][0]["title"], section)
 
+        project = settings["projects"][0]
+        project["keep_title_when_filtered"] = True
+        section_with_title = updater.render_section(updater.build_snapshot(items, settings), TODAY.isoformat())
+        self.assertIn(f" · {project['title']}</summary>", section_with_title)
+        self.assertNotIn(project["summary"], section_with_title)
+        self.assertNotIn(items[1]["html_url"], section_with_title)
+
     def test_mixed_pr_step_keeps_surviving_links_with_a_neutral_label(self):
         settings = config()
         settings["projects"][0]["chains"] = [settings["projects"][0]["chains"][0]]

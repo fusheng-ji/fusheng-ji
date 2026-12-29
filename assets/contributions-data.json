@@ -8,10 +8,11 @@
       {
         "repository": "RL-Align/RL-Kernel",
         "name": "RL-Kernel",
-        "title": "Core Maintainer · Multimodal Training and Rollout",
+        "title": "Core Maintainer · Bitwise Training–Rollout Consistency for Multimodal Models",
         "area": "GPU Training & Inference",
         "summary": "Multimodal model work centers on bitwise training–rollout consistency, with merged MiniMax H3 CUDA and LoRA work and ongoing image and streaming validation.",
         "expanded": false,
+        "keep_title_when_filtered": true,
         "chains": [
           {
             "title": "MiniMax H3 video post-training",
@@ -289,10 +290,11 @@
       {
         "repository": "xdit-project/xDiT",
         "name": "xDiT",
-        "title": "Reliable distributed generation",
+        "title": "Reliable Distributed Diffusion Inference",
         "area": "Generative Model Systems",
         "summary": "Merged request isolation, padding and execution-ownership fixes strengthen distributed generation, with measured Wan layout gains.",
         "expanded": false,
+        "keep_title_when_filtered": true,
         "chains": [
           {
             "title": "Request state and collectives",

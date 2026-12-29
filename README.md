@@ -65,7 +65,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><a href="https://github.com/RL-Align/RL-Kernel"><strong>RL-Kernel</strong></a></summary>
+  <summary><a href="https://github.com/RL-Align/RL-Kernel"><strong>RL-Kernel</strong></a> · Core Maintainer · Bitwise Training–Rollout Consistency for Multimodal Models</summary>
 
   - **MiniMax H3 video post-training.** The merged verl-omni recipe packages MiniMax H3 FlowGRPO LoRA on Hopper and Blackwell. Hopper QuACK GEMMs cut median 768p rollout latency from 48.85 to 25.00 s versus Triton on four H100s, with matching replay digests. A separate H100 rerun pins the unadapted token refiner to math SDPA on both sides and removes the observed mismatch.
 
@@ -153,7 +153,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><a href="https://github.com/xdit-project/xDiT"><strong>xDiT</strong></a></summary>
+  <summary><a href="https://github.com/xdit-project/xDiT"><strong>xDiT</strong></a> · Reliable Distributed Diffusion Inference</summary>
 
   - **Request state and collectives.** Request-local state is reset while communication groups are reused. The dedicated-VAE path then creates those groups consistently across DiT ranks, preventing leaks and mismatched collective order.
 
