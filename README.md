@@ -63,7 +63,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 ### GPU Training &amp; Inference
 
-- <details>
+<details>
 
   <summary><strong>RL-Kernel</strong></summary>
 
@@ -107,7 +107,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   </details>
 
-- <details>
+<details>
 
   <summary><strong>FastVideo</strong></summary>
 
@@ -137,7 +137,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   </details>
 
-- <details>
+<details>
 
   <summary><strong>FlashAttention</strong></summary>
 
@@ -157,7 +157,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 ### Generative Model Systems
 
-- <details>
+<details>
 
   <summary><strong>xDiT</strong></summary>
 
@@ -185,7 +185,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   </details>
 
-- <details>
+<details>
 
   <summary><strong>SGLang</strong></summary>
 
@@ -211,7 +211,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   </details>
 
-- <details>
+<details>
 
   <summary><strong>vLLM-Omni</strong></summary>
 
@@ -237,7 +237,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   </details>
 
-- <details>
+<details>
 
   <summary><strong>DiffSynth-Studio</strong></summary>
 
@@ -261,7 +261,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 ### 3D Geometry &amp; Differentiable Rendering
 
-- <details>
+<details>
 
   <summary><strong>gsplat</strong></summary>
 
@@ -279,7 +279,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   </details>
 
-- <details>
+<details>
 
   <summary><strong>PyTorch3D</strong></summary>
 
@@ -293,7 +293,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
   </details>
 
-- <details>
+<details>
 
   <summary><strong>NVIDIA Warp</strong></summary>
 

@@ -321,22 +321,22 @@ class RenderingTests(unittest.TestCase):
         settings["projects"].append(third)
         return settings, fixtures() + [pr(6, "third/tool")]
 
-    def test_project_bullets_open_by_project_name_under_area_headings(self):
+    def test_projects_use_standalone_disclosures_under_area_headings(self):
         settings = config()
         section = updater.render_section(updater.build_snapshot(fixtures(), settings), TODAY.isoformat())
         self.assertIn(settings["introduction"], section)
-        bullets = list(re.finditer(r"^- <details\b[^>]*>(.*?)^  </details>$", section, re.M | re.S))
-        self.assertEqual(len(bullets), len(settings["projects"]))
-        for project, bullet in zip(settings["projects"], bullets):
+        disclosures = list(re.finditer(r"^<details\b[^>]*>(.*?)^  </details>$", section, re.M | re.S))
+        self.assertEqual(len(disclosures), len(settings["projects"]))
+        for project, disclosure in zip(settings["projects"], disclosures):
             with self.subTest(repository=project["repository"]):
-                details = bullet[1]
+                details = disclosure[1]
                 toggle = f"<summary><strong>{project['name']}</strong></summary>"
                 summary = updater.markdown_text(project["summary"])
                 repository = f"[Repository](https://github.com/{project['repository']}) · {project['title']}"
                 first_theme = updater.markdown_text(project["chains"][0]["title"])
                 self.assertEqual(section.count(summary), 1)
                 self.assertTrue(details.startswith(f"\n\n  {toggle}\n\n  {summary}\n\n  {repository}\n\n  - **{first_theme}.**"))
-                self.assertLess(section.index("### " + project["area"]), bullet.start())
+                self.assertLess(section.index("### " + project["area"]), disclosure.start())
                 self.assertNotIn("*" + project["area"] + "*", details)
                 for chain in project["chains"]:
                     self.assertIn(chain["title"], details)

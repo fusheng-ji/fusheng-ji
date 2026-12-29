@@ -321,7 +321,7 @@ def _render_project(project):
         repository = f'<a href="{href}"><img src="{source}" alt="{alt}" width="64" height="36" align="middle"></a> {repository}'
     if project["title"]:
         repository += " · " + markdown_text(project["title"])
-    lines = [f"- {details}", "", f"  <summary><strong>{name}</strong></summary>", ""]
+    lines = [details, "", f"  <summary><strong>{name}</strong></summary>", ""]
     if project["summary"]:
         lines += ["  " + markdown_text(project["summary"]), ""]
     lines += ["  " + repository, ""]
