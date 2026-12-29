@@ -1,6 +1,6 @@
 # 开源贡献自动更新
 
-这个更新器维护人工精选的工程项目与 PR 链接：领域、项目顺序、技术分析和展示标签由 `contributions.json` 决定；自动更新仅核验所选 PR 的当前标题、状态和 draft 标记。正文以英文三级标题划分领域，每个折叠区的标题行包含项目名、定位和仓库链接。点击项目名可展开贡献摘要、技术分析和精选 PR。交付版全部默认折叠。它使用 Python 3 标准库和 GitHub 自带的 `GITHUB_TOKEN`，无需安装依赖、创建 PAT 或部署服务。
+这个更新器维护人工精选的工程项目与 PR 链接：领域、项目顺序、技术分析和展示标签由 `contributions.json` 决定；自动更新仅核验所选 PR 的当前标题、状态和 draft 标记。正文以英文三级标题划分领域，每个折叠区的标题行包含链接到仓库的项目名和项目定位。点击折叠箭头可展开贡献摘要、技术分析和精选 PR。交付版全部默认折叠。它使用 Python 3 标准库和 GitHub 自带的 `GITHUB_TOKEN`，无需安装依赖、创建 PAT 或部署服务。
 
 ## 放入个人简介仓库
 
@@ -65,7 +65,7 @@ GitHub 对公开仓库 60 天无仓库活动的定时工作流会自动禁用。
 - `projects` 是有序数组。每个项目包含 `repository`（`owner/repo`）、`name`、`title`、`area`、`summary` 和 `expanded`。领域按其在数组中首次出现的顺序生成，同一领域内的项目保持人工数组顺序，不按日期或展开状态重新排列。不同领域的项目可在数组中交错，生成时仍会归入各自领域。
 - `area` 是人工维护的英文领域标题，渲染为 Markdown 三级标题（`###`）；交付版使用 `Generative Model Systems`、`GPU Training & Inference` 和 `3D Geometry & Differentiable Rendering`。领域只在组标题中显示，不在各项目折叠区重复添加标签。
 - 交付版项目按既定领域顺序排列，新纳入的 NVIDIA Warp 位于 3D 领域；尚未完成的贡献保留 Open 或 Draft，技术说明中的实验数据标明比较对象和条件。
-- 折叠标题包含 `name`、`title` 和仓库链接。点击 `name` 可展开，点击 `Repository` 可打开仓库。`summary` 显示在展开内容里。`expanded: false` 表示默认折叠；交付版全部设为 `false`，改为 `true` 可让对应项目默认展开。
+- 折叠标题包含 `name` 和 `title`。点击 `name` 可打开仓库，点击折叠箭头可查看 `summary` 和技术细节。`expanded: false` 表示默认折叠；交付版全部设为 `false`，改为 `true` 可让对应项目默认展开。
 - 每个项目的 `chains` 包含 `title`、`kind`、`analysis` 和 `steps`。`kind` 使用 `dependency` 表示真实代码依赖，`stages` 表示模块阶段，`independent` 表示独立修复；技术关系和分析由人工确认。
 - 每个 `steps` 条目包含人工展示 `label` 和 `prs` 数组，后者填写 GitHub PR 完整 URL。新增精选 PR 时在这里添加，更新器不会自行扩充列表。
 

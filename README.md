@@ -65,7 +65,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>RL-Kernel</strong> · <a href="https://github.com/RL-Align/RL-Kernel">Repository</a></summary>
+  <summary><a href="https://github.com/RL-Align/RL-Kernel"><strong>RL-Kernel</strong></a></summary>
 
   - **MiniMax H3 video post-training.** The merged verl-omni recipe packages MiniMax H3 FlowGRPO LoRA on Hopper and Blackwell. Hopper QuACK GEMMs cut median 768p rollout latency from 48.85 to 25.00 s versus Triton on four H100s, with matching replay digests. A separate H100 rerun pins the unadapted token refiner to math SDPA on both sides and removes the observed mismatch.
 
@@ -107,7 +107,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>FastVideo</strong> · Hardware-aware video inference and training · <a href="https://github.com/hao-ai-lab/FastVideo">Repository</a></summary>
+  <summary><a href="https://github.com/hao-ai-lab/FastVideo"><strong>FastVideo</strong></a> · Hardware-aware video inference and training</summary>
 
   Merged GPU kernel and memory improvements accelerate video inference and training. A native MAGI-2 Preview port adds proposed text- and image-conditioned audio-video generation.
 
@@ -135,7 +135,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>FlashAttention</strong> · SM100 attention kernels and validation · <a href="https://github.com/Dao-AILab/flash-attention">Repository</a></summary>
+  <summary><a href="https://github.com/Dao-AILab/flash-attention"><strong>FlashAttention</strong></a> · SM100 attention kernels and validation</summary>
 
   A merged SM100 forward fix prevents NaN contamination from unused V-cache entries. Open work covers launch scheduling and reproducible validation.
 
@@ -153,7 +153,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>xDiT</strong> · <a href="https://github.com/xdit-project/xDiT">Repository</a></summary>
+  <summary><a href="https://github.com/xdit-project/xDiT"><strong>xDiT</strong></a></summary>
 
   - **Request state and collectives.** Request-local state is reset while communication groups are reused. The dedicated-VAE path then creates those groups consistently across DiT ranks, preventing leaks and mismatched collective order.
 
@@ -179,7 +179,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>SGLang</strong> · Native diffusion serving and cache lifecycle · <a href="https://github.com/sgl-project/sglang">Repository</a></summary>
+  <summary><a href="https://github.com/sgl-project/sglang"><strong>SGLang</strong></a> · Native diffusion serving and cache lifecycle</summary>
 
   Merged request-cache and sharded attention fixes improve diffusion execution. Native Ovis-Image serving and its parallel numerics remain under review.
 
@@ -203,7 +203,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>vLLM-Omni</strong> · Diffusion serving and encoder correctness · <a href="https://github.com/vllm-project/vllm-omni">Repository</a></summary>
+  <summary><a href="https://github.com/vllm-project/vllm-omni"><strong>vLLM-Omni</strong></a> · Diffusion serving and encoder correctness</summary>
 
   Merged fixes preserve Wan encoder parity, separate guidance caches, and keep the diffusion engine reusable after request failures.
 
@@ -227,7 +227,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>DiffSynth-Studio</strong> · Reliable generation pipelines and memory-efficient execution · <a href="https://github.com/modelscope/DiffSynth-Studio">Repository</a></summary>
+  <summary><a href="https://github.com/modelscope/DiffSynth-Studio"><strong>DiffSynth-Studio</strong></a> · Reliable generation pipelines and memory-efficient execution</summary>
 
   Merged fixes improve VAE memory use, attention precision, conditioning alignment, and pipeline model residency.
 
@@ -249,7 +249,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>gsplat</strong> · Robust differentiable rendering · <a href="https://github.com/nerfstudio-project/gsplat">Repository</a></summary>
+  <summary><a href="https://github.com/nerfstudio-project/gsplat"><strong>gsplat</strong></a> · Robust differentiable rendering</summary>
 
   Proposed rasterization and loss fixes preserve valid outputs and gradients across degenerate inputs.
 
@@ -265,7 +265,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>PyTorch3D</strong> · Camera-space visibility · <a href="https://github.com/facebookresearch/pytorch3d">Repository</a></summary>
+  <summary><a href="https://github.com/facebookresearch/pytorch3d"><strong>PyTorch3D</strong></a> · Camera-space visibility</summary>
 
   An open view-sampling fix rejects points behind the camera before their projections can contribute sampled features.
 
@@ -277,7 +277,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>NVIDIA Warp</strong> · Numerical stability and sparse GPU products · <a href="https://github.com/NVIDIA/warp">Repository</a></summary>
+  <summary><a href="https://github.com/NVIDIA/warp"><strong>NVIDIA Warp</strong></a> · Numerical stability and sparse GPU products</summary>
 
   Open proposals improve SVD numerical behavior and mixed-precision sparse products, and correct CPU OpenGL buffer device handling.
 

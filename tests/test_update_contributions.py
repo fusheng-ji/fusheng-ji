@@ -331,8 +331,8 @@ class RenderingTests(unittest.TestCase):
             with self.subTest(repository=project["repository"]):
                 details = disclosure[1]
                 toggle = (
-                    f"<summary><strong>{project['name']}</strong> · {project['title']}"
-                    f' · <a href="https://github.com/{project["repository"]}">Repository</a></summary>'
+                    f'<summary><a href="https://github.com/{project["repository"]}">'
+                    f"<strong>{project['name']}</strong></a> · {project['title']}</summary>"
                 )
                 summary = updater.markdown_text(project["summary"])
                 first_theme = updater.markdown_text(project["chains"][0]["title"])
@@ -356,9 +356,9 @@ class RenderingTests(unittest.TestCase):
         settings["projects"][0]["logo"] = {"src": "assets/projects/example-project.png", "alt": "Example Project logo"}
         section = updater.render_section(updater.build_snapshot(fixtures(), settings), TODAY.isoformat())
         expected = (
-            '  <summary><strong>Example Project</strong> · Example Project — GPU inference'
-            ' · <a href="https://github.com/example/project"><img src="assets/projects/example-project.png" '
-            'alt="Example Project logo" width="64" height="36" align="middle"> Repository</a></summary>'
+            '  <summary><a href="https://github.com/example/project"><img src="assets/projects/example-project.png" '
+            'alt="Example Project logo" width="64" height="36" align="middle"> '
+            '<strong>Example Project</strong></a> · Example Project — GPU inference</summary>'
         )
         self.assertIn(expected, section.splitlines())
         self.assertEqual(section.count("<img "), 1)
@@ -399,8 +399,8 @@ class RenderingTests(unittest.TestCase):
         settings["projects"][0]["title"] = "Check </summary>\n\n& <links>"
         section = updater.render_section(updater.build_snapshot(fixtures(), settings), TODAY.isoformat())
         expected = (
-            "  <summary><strong>GPU [kernels] &amp; &lt;tools&gt; *training*</strong>"
-            ' · Check &lt;/summary&gt; &amp; &lt;links&gt; · <a href="https://github.com/example/project">Repository</a></summary>'
+            '  <summary><a href="https://github.com/example/project">'
+            '<strong>GPU [kernels] &amp; &lt;tools&gt; *training*</strong></a> · Check &lt;/summary&gt; &amp; &lt;links&gt;</summary>'
         )
         self.assertIn(expected, section.splitlines())
         self.assertNotIn("<img", section)
@@ -412,8 +412,9 @@ class RenderingTests(unittest.TestCase):
         second_area = settings["projects"][1]["area"]
         self.assertEqual([line for line in section.splitlines() if line.startswith("### ")], ["### " + first_area, "### " + second_area])
         expected_projects = [settings["projects"][0], settings["projects"][2], settings["projects"][1]]
-        self.assertEqual(re.findall(r"^  <summary><strong>(.*?)</strong>", section, re.M), [project["name"] for project in expected_projects])
-        self.assertLess(section.index(f"<summary><strong>{expected_projects[1]['name']}</strong>"), section.index("### " + second_area))
+        toggle_names = list(re.finditer(r'^  <summary><a href="[^"]+"><strong>(.*?)</strong>', section, re.M))
+        self.assertEqual([match[1] for match in toggle_names], [project["name"] for project in expected_projects])
+        self.assertLess(toggle_names[1].start(), section.index("### " + second_area))
         self.assertEqual(section.count("### " + first_area), 1)
 
     def test_expanded_flags_do_not_change_area_grouping_or_project_order(self):
