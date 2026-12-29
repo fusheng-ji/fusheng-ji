@@ -78,7 +78,7 @@ My research focuses on **video generation and 3D/4D reconstruction**, from camer
 
 <!-- OPEN-SOURCE:START -->
 
-Selected engineering contributions span generative model execution, GPU kernels, and differentiable rendering. Each repository is an independent project.
+Generative model systems, GPU kernels, and differentiable rendering.
 
 ### GPU Training &amp; Inference
 

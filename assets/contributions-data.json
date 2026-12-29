@@ -3,7 +3,7 @@
   "verified_on": "2026-12-28",
   "data": {
     "username": "fusheng-ji",
-    "introduction": "Selected engineering contributions span generative model execution, GPU kernels, and differentiable rendering. Each repository is an independent project.",
+    "introduction": "Generative model systems, GPU kernels, and differentiable rendering.",
     "projects": [
       {
         "repository": "RL-Align/RL-Kernel",
