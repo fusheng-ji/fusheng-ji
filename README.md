@@ -65,9 +65,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>RL-Kernel</strong></summary>
-
-  [Repository](https://github.com/RL-Align/RL-Kernel)
+  <summary><strong>RL-Kernel</strong> · <a href="https://github.com/RL-Align/RL-Kernel">Repository</a></summary>
 
   - **MiniMax H3 video post-training.** The merged verl-omni recipe packages MiniMax H3 FlowGRPO LoRA on Hopper and Blackwell. Hopper QuACK GEMMs cut median 768p rollout latency from 48.85 to 25.00 s versus Triton on four H100s, with matching replay digests. A separate H100 rerun pins the unadapted token refiner to math SDPA on both sides and removes the observed mismatch.
 
@@ -109,11 +107,9 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>FastVideo</strong></summary>
+  <summary><strong>FastVideo</strong> · Hardware-aware video inference and training · <a href="https://github.com/hao-ai-lab/FastVideo">Repository</a></summary>
 
   Merged GPU kernel and memory improvements accelerate video inference and training. A native MAGI-2 Preview port adds proposed text- and image-conditioned audio-video generation.
-
-  [Repository](https://github.com/hao-ai-lab/FastVideo) · Hardware-aware video inference and training
 
   - **Native MAGI-2 Preview.** Open PRs cover 540p text-to-video with audio and image conditioning on the native preview DiT. A draft adds the 1080p refiner and Turbo VAE, with reported full-weight runs on B200 and H100.
 
@@ -139,11 +135,9 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>FlashAttention</strong></summary>
+  <summary><strong>FlashAttention</strong> · SM100 attention kernels and validation · <a href="https://github.com/Dao-AILab/flash-attention">Repository</a></summary>
 
   A merged SM100 forward fix prevents NaN contamination from unused V-cache entries. Open work covers launch scheduling and reproducible validation.
-
-  [Repository](https://github.com/Dao-AILab/flash-attention) · SM100 attention kernels and validation
 
   - **Cache-safe forward.** Sequence-bounded nonpaged V loads zero-fill unused cache rows before P@V, preventing 0 × NaN contamination in dense and packed forward. The PR reports B200 correctness and memory-check coverage; valid V NaNs and paged-KV behavior retain their existing contracts.
 
@@ -159,9 +153,7 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>xDiT</strong></summary>
-
-  [Repository](https://github.com/xdit-project/xDiT)
+  <summary><strong>xDiT</strong> · <a href="https://github.com/xdit-project/xDiT">Repository</a></summary>
 
   - **Request state and collectives.** Request-local state is reset while communication groups are reused. The dedicated-VAE path then creates those groups consistently across DiT ranks, preventing leaks and mismatched collective order.
 
@@ -187,11 +179,9 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>SGLang</strong></summary>
+  <summary><strong>SGLang</strong> · Native diffusion serving and cache lifecycle · <a href="https://github.com/sgl-project/sglang">Repository</a></summary>
 
   Merged request-cache and sharded attention fixes improve diffusion execution. Native Ovis-Image serving and its parallel numerics remain under review.
-
-  [Repository](https://github.com/sgl-project/sglang) · Native diffusion serving and cache lifecycle
 
   - **Native Ovis-Image serving.** The open series introduces the Ovis-Image 7B transformer, adds CLI and API serving, and uses FP32 projection reductions to keep tensor-parallel and Ulysses results within the tested single-GPU BF16 reference error.
 
@@ -213,11 +203,9 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>vLLM-Omni</strong></summary>
+  <summary><strong>vLLM-Omni</strong> · Diffusion serving and encoder correctness · <a href="https://github.com/vllm-project/vllm-omni">Repository</a></summary>
 
   Merged fixes preserve Wan encoder parity, separate guidance caches, and keep the diffusion engine reusable after request failures.
-
-  [Repository](https://github.com/vllm-project/vllm-omni) · Diffusion serving and encoder correctness
 
   - **Wan VAE encoder parity.** The fused encoder uses the same first-frame Conv2d as the unfused path. All 449 tests passed in the reported B200 run, including six channels-last posterior equality cases that failed on the baseline.
 
@@ -239,11 +227,9 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>DiffSynth-Studio</strong></summary>
+  <summary><strong>DiffSynth-Studio</strong> · Reliable generation pipelines and memory-efficient execution · <a href="https://github.com/modelscope/DiffSynth-Studio">Repository</a></summary>
 
   Merged fixes improve VAE memory use, attention precision, conditioning alignment, and pipeline model residency.
-
-  [Repository](https://github.com/modelscope/DiffSynth-Studio) · Reliable generation pipelines and memory-efficient execution
 
   - **Memory-efficient VAE execution.** Merged Qwen-Image VAE tiling blends overlapping spatial tiles and handles image boundaries. With BF16 Qwen-Image weights, 2048 × 2048 images, 30 denoising steps, tile size/stride 128/64, and one B200, the PR reports incremental VAE decode memory falling from 8.26 to 2.11 GiB and encode memory from 7.51 to 1.88 GiB versus non-tiled execution. Untiled outputs remain bit-identical; tiled outputs differ slightly, with reported PSNR of 54.9 dB for text-to-image and 50.2 dB for image-to-image.
 
@@ -263,11 +249,9 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>gsplat</strong></summary>
+  <summary><strong>gsplat</strong> · Robust differentiable rendering · <a href="https://github.com/nerfstudio-project/gsplat">Repository</a></summary>
 
   Proposed rasterization and loss fixes preserve valid outputs and gradients across degenerate inputs.
-
-  [Repository](https://github.com/nerfstudio-project/gsplat) · Robust differentiable rendering
 
   - **Rendering contracts.** Empty scenes retain background outputs and gradient shapes; depth-mode backward handles strided gradients and median-depth channels; degenerate masked selections return a differentiable zero without leaking excluded NaN/Inf values. Targeted regressions cover packed/unpacked rendering, geometry gradients, and zero-loss backward. A separate 2DGS proposal normalizes packed and non-packed direct-color layouts while preserving gradient flow.
 
@@ -281,11 +265,9 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>PyTorch3D</strong></summary>
+  <summary><strong>PyTorch3D</strong> · Camera-space visibility · <a href="https://github.com/facebookresearch/pytorch3d">Repository</a></summary>
 
   An open view-sampling fix rejects points behind the camera before their projections can contribute sampled features.
-
-  [Repository](https://github.com/facebookresearch/pytorch3d) · Camera-space visibility
 
   - **Visibility contract.** World-to-view depth rejects points behind a camera, preventing invalid projections from contributing sampled features and gradients.
 
@@ -295,11 +277,9 @@ Selected engineering contributions span generative model execution, GPU kernels,
 
 <details>
 
-  <summary><strong>NVIDIA Warp</strong></summary>
+  <summary><strong>NVIDIA Warp</strong> · Numerical stability and sparse GPU products · <a href="https://github.com/NVIDIA/warp">Repository</a></summary>
 
   Open proposals improve SVD numerical behavior and mixed-precision sparse products, and correct CPU OpenGL buffer device handling.
-
-  [Repository](https://github.com/NVIDIA/warp) · Numerical stability and sparse GPU products
 
   - **SVD3 forward precision.** Input scaling and FP32 decomposition produce half-precision factors while preserving public signatures and existing adjoints. Reported CPU and B200 checks cover zero, rank-deficient, repeated-singular-value, and scaled inputs. The proposal covers the forward path.
 

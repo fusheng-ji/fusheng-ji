@@ -311,20 +311,21 @@ def _visible_project(project):
 def _render_project(project):
     details = "<details open>" if project["expanded"] else "<details>"
     name = html.escape(" ".join(project["name"].split()), quote=False)
-    repository_url = "https://github.com/" + project["repository"]
-    repository = f"[Repository]({repository_url})"
+    heading = f"<strong>{name}</strong>"
+    if project["title"]:
+        title = html.escape(" ".join(project["title"].split()), quote=False)
+        heading += f" · {title}"
+    href = html.escape("https://github.com/" + project["repository"], quote=True)
+    repository_label = "Repository"
     if "logo" in project:
         logo = project["logo"]
-        href = html.escape(repository_url, quote=True)
         source = html.escape(logo["src"], quote=True)
         alt = html.escape(logo["alt"], quote=True)
-        repository = f'<a href="{href}"><img src="{source}" alt="{alt}" width="64" height="36" align="middle"></a> {repository}'
-    if project["title"]:
-        repository += " · " + markdown_text(project["title"])
-    lines = [details, "", f"  <summary><strong>{name}</strong></summary>", ""]
+        repository_label = f'<img src="{source}" alt="{alt}" width="64" height="36" align="middle"> {repository_label}'
+    heading += f' · <a href="{href}">{repository_label}</a>'
+    lines = [details, "", f"  <summary>{heading}</summary>", ""]
     if project["summary"]:
         lines += ["  " + markdown_text(project["summary"]), ""]
-    lines += ["  " + repository, ""]
     for chain in project["chains"]:
         description = f"  - **{markdown_text(chain['title'])}.**"
         if chain["analysis"]:

@@ -330,12 +330,14 @@ class RenderingTests(unittest.TestCase):
         for project, disclosure in zip(settings["projects"], disclosures):
             with self.subTest(repository=project["repository"]):
                 details = disclosure[1]
-                toggle = f"<summary><strong>{project['name']}</strong></summary>"
+                toggle = (
+                    f"<summary><strong>{project['name']}</strong> · {project['title']}"
+                    f' · <a href="https://github.com/{project["repository"]}">Repository</a></summary>'
+                )
                 summary = updater.markdown_text(project["summary"])
-                repository = f"[Repository](https://github.com/{project['repository']}) · {project['title']}"
                 first_theme = updater.markdown_text(project["chains"][0]["title"])
                 self.assertEqual(section.count(summary), 1)
-                self.assertTrue(details.startswith(f"\n\n  {toggle}\n\n  {summary}\n\n  {repository}\n\n  - **{first_theme}.**"))
+                self.assertTrue(details.startswith(f"\n\n  {toggle}\n\n  {summary}\n\n  - **{first_theme}.**"))
                 self.assertLess(section.index("### " + project["area"]), disclosure.start())
                 self.assertNotIn("*" + project["area"] + "*", details)
                 for chain in project["chains"]:
@@ -349,17 +351,16 @@ class RenderingTests(unittest.TestCase):
         self.assertNotIn("Merged / Submitted", section)
         self.assertNotIn("Further engineering contributions", section)
 
-    def test_logo_is_a_clickable_64_by_36_image_before_the_existing_project_link(self):
+    def test_logo_is_a_clickable_64_by_36_image_inside_the_repository_link(self):
         settings = config()
         settings["projects"][0]["logo"] = {"src": "assets/projects/example-project.png", "alt": "Example Project logo"}
         section = updater.render_section(updater.build_snapshot(fixtures(), settings), TODAY.isoformat())
         expected = (
-            '  <a href="https://github.com/example/project"><img src="assets/projects/example-project.png" '
-            'alt="Example Project logo" width="64" height="36" align="middle"></a> '
-            '[Repository](https://github.com/example/project) · Example Project — GPU inference'
+            '  <summary><strong>Example Project</strong> · Example Project — GPU inference'
+            ' · <a href="https://github.com/example/project"><img src="assets/projects/example-project.png" '
+            'alt="Example Project logo" width="64" height="36" align="middle"> Repository</a></summary>'
         )
         self.assertIn(expected, section.splitlines())
-        self.assertIn('  [Repository](https://github.com/another/library) · Another Library — model compatibility', section.splitlines())
         self.assertEqual(section.count("<img "), 1)
 
     def test_logo_alt_is_escaped_without_creating_html_attributes(self):
@@ -392,13 +393,17 @@ class RenderingTests(unittest.TestCase):
         self.assertIn("&lt;logo&gt;", section)
         self.assertNotIn("<logo>", section)
 
-    def test_project_names_are_escaped_as_plain_text_in_toggle_titles(self):
+    def test_project_names_and_titles_are_escaped_as_plain_text_in_toggles(self):
         settings = config()
         settings["projects"][0]["name"] = "GPU [kernels] & <tools>\n\n*training*"
+        settings["projects"][0]["title"] = "Check </summary>\n\n& <links>"
         section = updater.render_section(updater.build_snapshot(fixtures(), settings), TODAY.isoformat())
-        self.assertIn("  <summary><strong>GPU [kernels] &amp; &lt;tools&gt; *training*</strong></summary>", section.splitlines())
+        expected = (
+            "  <summary><strong>GPU [kernels] &amp; &lt;tools&gt; *training*</strong>"
+            ' · Check &lt;/summary&gt; &amp; &lt;links&gt; · <a href="https://github.com/example/project">Repository</a></summary>'
+        )
+        self.assertIn(expected, section.splitlines())
         self.assertNotIn("<img", section)
-        self.assertNotIn("<a href=", section)
 
     def test_interleaved_areas_group_once_in_first_appearance_order_and_keep_project_order(self):
         settings, items = self.interleaved_areas()
@@ -407,9 +412,8 @@ class RenderingTests(unittest.TestCase):
         second_area = settings["projects"][1]["area"]
         self.assertEqual([line for line in section.splitlines() if line.startswith("### ")], ["### " + first_area, "### " + second_area])
         expected_projects = [settings["projects"][0], settings["projects"][2], settings["projects"][1]]
-        expected_toggles = [f"  <summary><strong>{project['name']}</strong></summary>" for project in expected_projects]
-        self.assertEqual([line for line in section.splitlines() if line.startswith("  <summary>")], expected_toggles)
-        self.assertLess(section.index(expected_toggles[1]), section.index("### " + second_area))
+        self.assertEqual(re.findall(r"^  <summary><strong>(.*?)</strong>", section, re.M), [project["name"] for project in expected_projects])
+        self.assertLess(section.index(f"<summary><strong>{expected_projects[1]['name']}</strong>"), section.index("### " + second_area))
         self.assertEqual(section.count("### " + first_area), 1)
 
     def test_expanded_flags_do_not_change_area_grouping_or_project_order(self):
