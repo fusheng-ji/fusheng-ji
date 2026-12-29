@@ -39,7 +39,7 @@ README 保留三个领域和 11 个项目。2026-10-12 补入 11 个关联 PR，
 
 开源贡献折叠区内按技术主题列出条目，每项包含分析和 PR 链路。真实依赖使用箭头，独立模块使用间隔点。
 
-页面顺序为 About Me（含 NOTE）→ Experiences → Technical Blog → Open Source Contributions。`Experiences` 的六段经历各用一个独立的折叠区，标题行左侧展示机构链接、角色和研究主题，右侧使用 `assets/experience-dates/` 中的日期图像。窄窗口使用 `-compact.svg`，修改日期时同步更新两版图像文字和 README 的 `alt`。展开后以列表展示职责和合作信息，相关链接随对应条目显示。Experiences 和 Technical Blog 均在贡献区生成标记之外，由人工维护。
+页面顺序为 About Me（含 NOTE）→ Experiences → Technical Report → Open Source Contributions。`Experiences` 的六段经历各用一个独立的折叠区，标题行左侧展示机构链接、角色和研究主题，右侧使用 `assets/experience-dates/` 中的日期图像。窄窗口使用 `-compact.svg`，修改日期时同步更新两版图像文字和 README 的 `alt`。展开后以列表展示职责和合作信息，相关链接随对应条目显示。Technical Report 同行展示文章标题、发布平台和右对齐的发布日期，日期图像位于 `assets/report-dates/`。这两个板块均在贡献区生成标记之外，由人工维护。
 
 本地 `output/experiences-evidence.json` 记录职责依据及此前版本差异，不包含在上传包中。用户已确认 ViDS 标注为 Guided Research、CSG-Fusion 时间为 `2024/02–2025/08`、TUM 硕士论文时间为 `2026/02–Present`。经历日期使用 `YYYY/MM`，用 `–` 连接起止日期，进行中的经历以 `Present` 结尾。邮箱仅保留在顶部导航中，正文不再设置单独的联系模块或重复的邮箱邀请。
 
