@@ -75,7 +75,7 @@ My research focuses on **video generation and 3D/4D reconstruction**, from camer
 ## Technical Report
 
 <p>
-  <picture><img src="assets/report-dates/2026-12-25.svg" alt="2026/12/25" height="20" align="right"></picture>
+  <picture><source media="(max-width: 1099px)" srcset="assets/report-dates/2026-12-25-compact.svg"><img src="assets/report-dates/2026-12-25.svg" alt="2026/12/25" height="20" align="right"></picture>
   <a href="https://verl-project.github.io/posts/2026-12-25-rl-kernel-zero-mismatch-minimax-h3/">verl-omni × RL-Kernel: Zero Train-Rollout Mismatch on MiniMax H3</a> · verl Blog
 </p>
 

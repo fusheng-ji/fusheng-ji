@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="62" height="20" viewBox="0 0 62 20">
+  <style>
+    text { fill: #59636e; }
+    @media (prefers-color-scheme: dark) { text { fill: #9198a1; } }
+  </style>
+  <text x="62" y="15" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" font-variant-numeric="tabular-nums" textLength="60" lengthAdjust="spacingAndGlyphs">2026/12/25</text>
+</svg>
