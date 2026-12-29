@@ -25,55 +25,50 @@ My research focuses on **video generation and 3D/4D reconstruction**, from camer
 
 <details>
 
-  <summary><picture><source media="(max-width: 1099px)" srcset="assets/experience-dates/2026-12_present-compact.svg"><img src="assets/experience-dates/2026-12_present.svg" alt="2026/12–Present" height="20" align="right"></picture><a href="https://github.com/RL-Align/RL-Kernel"><strong>RL-Kernel</strong></a> · Bitwise Training–Rollout Consistency for Multimodal Models</summary>
+  <summary><picture><source media="(max-width: 1099px)" srcset="assets/experience-dates/2026-12_present-compact.svg"><img src="assets/experience-dates/2026-12_present.svg" alt="2026/12–Present" height="20" align="right"></picture><a href="https://github.com/RL-Align/RL-Kernel"><strong>RL-Kernel</strong></a> · Core Maintainer · Bitwise Multimodal Train–Rollout Parity</summary>
 
-  - *Core Maintainer*
-  - Led development of the MiniMax H3 CUDA stack for RL post-training, achieving bitwise rollout–recompute agreement and a zero log-probability gap across 100 LoRA FlowGRPO steps on NVIDIA Hopper and Blackwell GPUs.
+  - **Bitwise Training–Rollout Consistency for Multimodal Models.** Led development of the MiniMax H3 CUDA stack for RL post-training, achieving bitwise rollout–recompute agreement and a zero log-probability gap across 100 LoRA FlowGRPO steps on NVIDIA Hopper and Blackwell GPUs.
 
 </details>
 
 <details>
 
-  <summary><picture><source media="(max-width: 1099px)" srcset="assets/experience-dates/2026-04_present-compact.svg"><img src="assets/experience-dates/2026-04_present.svg" alt="2026/04–Present" height="20" align="right"></picture><a href="https://www.agile-robots.com/en/"><strong>Agile Robots SE</strong></a> · Cross-Embodiment Video Generation</summary>
+  <summary><picture><source media="(max-width: 1099px)" srcset="assets/experience-dates/2026-04_present-compact.svg"><img src="assets/experience-dates/2026-04_present.svg" alt="2026/04–Present" height="20" align="right"></picture><a href="https://www.agile-robots.com/en/"><strong>Agile Robots SE</strong></a> · Research Intern · Cross-Embodiment Video</summary>
 
-  - *Research Intern*
   - Developing cross-embodiment video generation to translate egocentric human demonstrations into robot-domain videos for policy learning in dexterous manipulation.
 
 </details>
 
 <details>
 
-  <summary><picture><source media="(max-width: 1099px)" srcset="assets/experience-dates/2026-02_present-compact.svg"><img src="assets/experience-dates/2026-02_present.svg" alt="2026/02–Present" height="20" align="right"></picture><a href="https://niessnerlab.org/"><strong>TUM Visual Computing</strong></a> · Camera-Controlled Video Generation</summary>
+  <summary><picture><source media="(max-width: 1099px)" srcset="assets/experience-dates/2026-02_present-compact.svg"><img src="assets/experience-dates/2026-02_present.svg" alt="2026/02–Present" height="20" align="right"></picture><a href="https://niessnerlab.org/"><strong>TUM Visual Computing</strong></a> · Master's Thesis · Camera-Controlled Video</summary>
 
-  - *Master's Thesis*
   - Developing camera-controlled video diffusion to synthesize human motion and human–scene interactions across changing viewpoints.
 
 </details>
 
 <details>
 
-  <summary><picture><source media="(max-width: 1099px)" srcset="assets/experience-dates/2025-04_2026-03-compact.svg"><img src="assets/experience-dates/2025-04_2026-03.svg" alt="2025/04–2026/03" height="20" align="right"></picture><a href="https://niessnerlab.org/"><strong>TUM Visual Computing</strong></a> · 3D-Aware Avatar Animation</summary>
+  <summary><picture><source media="(max-width: 1099px)" srcset="assets/experience-dates/2025-04_2026-03-compact.svg"><img src="assets/experience-dates/2025-04_2026-03.svg" alt="2025/04–2026/03" height="20" align="right"></picture><a href="https://niessnerlab.org/"><strong>TUM Visual Computing</strong></a> · Guided Research · 3D-Aware Avatar Animation</summary>
 
-  - *Guided Research*
   - Developed [ViDS](https://fusheng-ji.github.io/ViDS/) by conditioning video diffusion on 3D face tracking, enabling identity-preserving, long-form portrait animation from a single image.
 
 </details>
 
 <details>
 
-  <summary><picture><source media="(max-width: 1099px)" srcset="assets/experience-dates/2024-02_2025-08-compact.svg"><img src="assets/experience-dates/2024-02_2025-08.svg" alt="2024/02–2025/08" height="20" align="right"></picture><a href="https://cvg.cit.tum.de/"><strong>TUM Computer Vision Group</strong></a> · Sparse-View 3D Reconstruction</summary>
+  <summary><picture><source media="(max-width: 1099px)" srcset="assets/experience-dates/2024-02_2025-08-compact.svg"><img src="assets/experience-dates/2024-02_2025-08.svg" alt="2024/02–2025/08" height="20" align="right"></picture><a href="https://cvg.cit.tum.de/"><strong>TUM Computer Vision Group</strong></a> · Guided Research · Sparse-View 3D</summary>
 
-  - *Guided Research · In collaboration with [Oxford VGG](https://www.robots.ox.ac.uk/~vgg/)*
+  - In collaboration with [Oxford VGG](https://www.robots.ox.ac.uk/~vgg/).
   - Co-developed [CSG-Fusion](https://openaccess.thecvf.com/content/ICCV2025W/E2E3D/html/Xia_CSG-Fusion_Consistent_Sparse-View_Gaussian_Splatting_via_Matching-based_Fusion_ICCVW_2025_paper.html) through matching-based pruning, mask-based feature aggregation, cross-view supervision, and experimental evaluation for compact, consistent sparse-view 3D reconstruction.
 
 </details>
 
 <details>
 
-  <summary><picture><source media="(max-width: 1099px)" srcset="assets/experience-dates/2024-08_2025-04-compact.svg"><img src="assets/experience-dates/2024-08_2025-04.svg" alt="2024/08–2025/04" height="20" align="right"></picture><a href="https://www.imfusion.com/"><strong>ImFusion GmbH</strong></a> / <a href="https://www.cs.cit.tum.de/camp/"><strong>TUM CAMP</strong></a> · Online Long-Term Video Tracking</summary>
+  <summary><picture><source media="(max-width: 1099px)" srcset="assets/experience-dates/2024-08_2025-04-compact.svg"><img src="assets/experience-dates/2024-08_2025-04.svg" alt="2024/08–2025/04" height="20" align="right"></picture><a href="https://www.imfusion.com/"><strong>ImFusion GmbH</strong></a> / <a href="https://www.cs.cit.tum.de/camp/"><strong>TUM CAMP</strong></a> · Research Intern · Long-Term Tracking</summary>
 
-  - *Research Intern*
-  - Implemented online inference and EMA-flow initialization for [LiteTracker](https://arxiv.org/abs/2504.09904), supporting low-latency, frame-by-frame tissue tracking in endoscopic video streams.
+  - **Online Long-Term Video Tracking.** Implemented online inference and EMA-flow initialization for [LiteTracker](https://arxiv.org/abs/2504.09904), supporting low-latency, frame-by-frame tissue tracking in endoscopic video streams.
 
 </details>
 
