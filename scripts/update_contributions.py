@@ -320,10 +320,9 @@ def _render_project(project):
     heading = f"{prefix}**[{markdown_text(project['name'])}](https://github.com/{project['repository']})**"
     if project["title"]:
         heading += " · " + markdown_text(project["title"])
-    lines = [heading, ""]
+    lines = [heading, "", "  " + details, "", "  <summary>Technical details and selected PRs</summary>", ""]
     if project["summary"]:
         lines += ["  " + markdown_text(project["summary"]), ""]
-    lines += ["  " + details, "", "  <summary>Technical details and selected PRs</summary>", ""]
     for chain in project["chains"]:
         description = f"  - **{markdown_text(chain['title'])}.**"
         if chain["analysis"]:

@@ -321,14 +321,15 @@ class RenderingTests(unittest.TestCase):
         settings["projects"].append(third)
         return settings, fixtures() + [pr(6, "third/tool")]
 
-    def test_project_bullets_have_visible_summaries_and_independent_details_under_area_headings(self):
+    def test_project_bullets_have_summaries_inside_independent_details_under_area_headings(self):
         settings = config()
         section = updater.render_section(updater.build_snapshot(fixtures(), settings), TODAY.isoformat())
         self.assertIn(settings["introduction"], section)
         bullets = [f"- **[{project['name']}](https://github.com/{project['repository']})** · {project['title']}" for project in settings["projects"]]
         self.assertEqual([line for line in section.splitlines() if line.startswith("- **")], bullets)
         self.assertEqual(len(re.findall(r"<details\b[^>]*>", section)), len(settings["projects"]))
-        self.assertEqual(section.count("<summary>Technical details and selected PRs</summary>"), len(settings["projects"]))
+        toggle = "<summary>Technical details and selected PRs</summary>"
+        self.assertEqual(section.count(toggle), len(settings["projects"]))
         for index, project in enumerate(settings["projects"]):
             with self.subTest(repository=project["repository"]):
                 start = section.index(bullets[index])
@@ -336,9 +337,11 @@ class RenderingTests(unittest.TestCase):
                 block = section[start:end]
                 opening = re.search(r"<details\b[^>]*>", block)
                 self.assertIsNotNone(opening)
-                self.assertLess(block.index(project["summary"]), opening.start())
-                self.assertIn("\n  " + project["summary"], block[:opening.start()])
                 details = block[opening.end():block.index("</details>")]
+                summary = updater.markdown_text(project["summary"])
+                first_theme = updater.markdown_text(project["chains"][0]["title"])
+                self.assertEqual(block.count(summary), 1)
+                self.assertTrue(details.startswith(f"\n\n  {toggle}\n\n  {summary}\n\n  - **{first_theme}.**"))
                 self.assertLess(section.index("### " + project["area"]), start)
                 self.assertNotIn("*" + project["area"] + "*", details)
                 for chain in project["chains"]:
