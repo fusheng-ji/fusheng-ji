@@ -321,38 +321,30 @@ class RenderingTests(unittest.TestCase):
         settings["projects"].append(third)
         return settings, fixtures() + [pr(6, "third/tool")]
 
-    def test_project_bullets_have_summaries_inside_independent_details_under_area_headings(self):
+    def test_project_bullets_open_by_project_name_under_area_headings(self):
         settings = config()
         section = updater.render_section(updater.build_snapshot(fixtures(), settings), TODAY.isoformat())
         self.assertIn(settings["introduction"], section)
-        bullets = [f"- **[{project['name']}](https://github.com/{project['repository']})** · {project['title']}" for project in settings["projects"]]
-        self.assertEqual([line for line in section.splitlines() if line.startswith("- **")], bullets)
-        self.assertEqual(len(re.findall(r"<details\b[^>]*>", section)), len(settings["projects"]))
-        toggle = "<summary>Technical details and selected PRs</summary>"
-        self.assertEqual(section.count(toggle), len(settings["projects"]))
-        for index, project in enumerate(settings["projects"]):
+        bullets = list(re.finditer(r"^- <details\b[^>]*>(.*?)^  </details>$", section, re.M | re.S))
+        self.assertEqual(len(bullets), len(settings["projects"]))
+        for project, bullet in zip(settings["projects"], bullets):
             with self.subTest(repository=project["repository"]):
-                start = section.index(bullets[index])
-                end = section.index(bullets[index + 1]) if index + 1 < len(bullets) else len(section)
-                block = section[start:end]
-                opening = re.search(r"<details\b[^>]*>", block)
-                self.assertIsNotNone(opening)
-                details = block[opening.end():block.index("</details>")]
+                details = bullet[1]
+                toggle = f"<summary><strong>{project['name']}</strong></summary>"
                 summary = updater.markdown_text(project["summary"])
+                repository = f"[Repository](https://github.com/{project['repository']}) · {project['title']}"
                 first_theme = updater.markdown_text(project["chains"][0]["title"])
-                self.assertEqual(block.count(summary), 1)
-                self.assertTrue(details.startswith(f"\n\n  {toggle}\n\n  {summary}\n\n  - **{first_theme}.**"))
-                self.assertLess(section.index("### " + project["area"]), start)
+                self.assertEqual(section.count(summary), 1)
+                self.assertTrue(details.startswith(f"\n\n  {toggle}\n\n  {summary}\n\n  {repository}\n\n  - **{first_theme}.**"))
+                self.assertLess(section.index("### " + project["area"]), bullet.start())
                 self.assertNotIn("*" + project["area"] + "*", details)
                 for chain in project["chains"]:
                     self.assertIn(chain["title"], details)
                     self.assertIn(chain["analysis"], details)
-                    self.assertNotIn(chain["analysis"], block[:opening.start()])
                     for step in chain["steps"]:
                         self.assertIn(step["label"], details)
                         for url in step["prs"]:
                             self.assertIn(url, details)
-                            self.assertNotIn(url, block[:opening.start()])
         self.assertNotIn("<picture>", section)
         self.assertNotIn("Merged / Submitted", section)
         self.assertNotIn("Further engineering contributions", section)
@@ -362,12 +354,12 @@ class RenderingTests(unittest.TestCase):
         settings["projects"][0]["logo"] = {"src": "assets/projects/example-project.png", "alt": "Example Project logo"}
         section = updater.render_section(updater.build_snapshot(fixtures(), settings), TODAY.isoformat())
         expected = (
-            '- <a href="https://github.com/example/project"><img src="assets/projects/example-project.png" '
+            '  <a href="https://github.com/example/project"><img src="assets/projects/example-project.png" '
             'alt="Example Project logo" width="64" height="36" align="middle"></a> '
-            '**[Example Project](https://github.com/example/project)** · Example Project — GPU inference'
+            '[Repository](https://github.com/example/project) · Example Project — GPU inference'
         )
         self.assertIn(expected, section.splitlines())
-        self.assertIn('- **[Another Library](https://github.com/another/library)** · Another Library — model compatibility', section.splitlines())
+        self.assertIn('  [Repository](https://github.com/another/library) · Another Library — model compatibility', section.splitlines())
         self.assertEqual(section.count("<img "), 1)
 
     def test_logo_alt_is_escaped_without_creating_html_attributes(self):
@@ -400,11 +392,11 @@ class RenderingTests(unittest.TestCase):
         self.assertIn("&lt;logo&gt;", section)
         self.assertNotIn("<logo>", section)
 
-    def test_projects_without_logos_retain_plain_markdown_bullets(self):
+    def test_project_names_are_escaped_as_plain_text_in_toggle_titles(self):
         settings = config()
+        settings["projects"][0]["name"] = "GPU [kernels] & <tools>\n\n*training*"
         section = updater.render_section(updater.build_snapshot(fixtures(), settings), TODAY.isoformat())
-        expected = [f"- **[{project['name']}](https://github.com/{project['repository']})** · {project['title']}" for project in settings["projects"]]
-        self.assertEqual([line for line in section.splitlines() if line.startswith("- ")], expected)
+        self.assertIn("  <summary><strong>GPU [kernels] &amp; &lt;tools&gt; *training*</strong></summary>", section.splitlines())
         self.assertNotIn("<img", section)
         self.assertNotIn("<a href=", section)
 
@@ -415,9 +407,9 @@ class RenderingTests(unittest.TestCase):
         second_area = settings["projects"][1]["area"]
         self.assertEqual([line for line in section.splitlines() if line.startswith("### ")], ["### " + first_area, "### " + second_area])
         expected_projects = [settings["projects"][0], settings["projects"][2], settings["projects"][1]]
-        expected_bullets = [f"- **[{project['name']}](https://github.com/{project['repository']})** · {project['title']}" for project in expected_projects]
-        self.assertEqual([line for line in section.splitlines() if line.startswith("- **")], expected_bullets)
-        self.assertLess(section.index(expected_bullets[1]), section.index("### " + second_area))
+        expected_toggles = [f"  <summary><strong>{project['name']}</strong></summary>" for project in expected_projects]
+        self.assertEqual([line for line in section.splitlines() if line.startswith("  <summary>")], expected_toggles)
+        self.assertLess(section.index(expected_toggles[1]), section.index("### " + second_area))
         self.assertEqual(section.count("### " + first_area), 1)
 
     def test_expanded_flags_do_not_change_area_grouping_or_project_order(self):
@@ -574,7 +566,7 @@ class RenderingTests(unittest.TestCase):
         self.assertNotIn("Example Project", section)
         self.assertNotIn("### Video generation", section)
         self.assertIn("Another Library", section)
-        self.assertEqual(section.count("<summary>Technical details and selected PRs</summary>"), 1)
+        self.assertEqual(section.count("<summary>"), 1)
 
     def test_all_closed_selection_renders_no_empty_groups_or_details(self):
         items = fixtures()
